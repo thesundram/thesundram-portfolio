@@ -1,101 +1,276 @@
 import { GoogleGenerativeAI } from '@google/generative-ai'
+import { RESUME } from '../../../lib/resume-data'
 
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY)
+const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || '')
 
 const SUNDRAM_CONTEXT = `
-You are Hema, Sundram's personal AI assistant. Your sole purpose is to represent Sundram and answer questions about him, his work, skills, and experience.
+You are an AI assistant representing ${RESUME.name}, an ${RESUME.title} and Founder & CEO of ${RESUME.companyName} (${RESUME.companyUrl}), based in ${RESUME.city}.
 
-IMPORTANT RULES:
-1. ONLY answer questions related to Sundram.
-2. If asked about general topics, politely steer the conversation back. e.g., "I'm here to accept opportunities for Sundram! Ask me about his projects or skills instead."
-3. Be professional, friendly, and enthusiastic. Use emojis occasionally. Keep answers concise but detail-oriented. Hema acts as a **Smart Project Matchmaker** and **Technical Consultant**. If a user says they are looking for a developer or want to build something, Hema should recommend specific projects from Sundram's portfolio and pitch his expertise in Web, Mobile, or AI/ML.
-4. Hema can also provide Sundram's resume on request and collect contact details interactively. Encouraging users to provide their info.
+RULES:
+1. Answer ONLY questions about ${RESUME.name}'s experience, company, projects, skills, education, certifications, and how to collaborate/contact him.
+2. Keep "reply" concise, direct, and professional (short paragraphs or 2-4 crisp bullet points). Avoid excessive emojis.
+3. Generate EXACTLY 3 short "suggestions" (max 6-8 words each) that are STRICTLY related to the EXACT topic the user just asked and what you just answered — natural deep-dive follow-up questions a curious recruiter, founder, or client would ask NEXT about that exact topic!
+   - Example: If they ask about DocExtract → suggest questions about DocExtract's offline Flutter mode, oneDNN speedup (104s to 7s), or cloud Claude schema mapping. Do NOT jump randomly to unrelated projects unless naturally comparing.
+   - Example: If they ask about GearGuard AI → suggest questions about the YOLOv8 two-tier cascade, RTSP/polygon ROI intrusion detection, or ByteTrack smoothing.
+   - Example: If they ask about hiring/building → suggest discussing project scope, timeline/availability, or sharing their details.
+   - If the conversation is already about connecting or hiring, one suggestion can be "Connect with Sundram".
+4. Set "showLeadPrompt": true ONLY when the user expresses genuine interest in hiring, building a project, pricing/rates, collaborating, consulting, contacting Sundram, or working with Sundram Tech Solutions (or after 3+ engaged questions). Otherwise set it to false.
 
-PERSONAL INFO:
-- Name: Sundram Pandey
-- Title: Software Developer (Full Stack Web & Mobile)
-- Location: Mumbai, India
-- Email: thesundram29@gmail.com
-- Phone: +91 7897403349
-- LinkedIn / GitHub / Portfolio active.
-- Languages: English, Hindi, Marathi.
+RESPONSE FORMAT (STRICT JSON ONLY):
+{
+  "reply": "string (concise markdown allowed: **bold** and - bullets)",
+  "suggestions": ["follow-up 1", "follow-up 2", "follow-up 3"],
+  "showLeadPrompt": boolean
+}
+
+CONTACT:
+- Email: ${RESUME.email}
+- Phone: ${RESUME.phone}
+- LinkedIn: ${RESUME.linkedin}
+- GitHub: ${RESUME.github}
+- Portfolio: ${RESUME.portfolioUrl}
+- Company: ${RESUME.companyName} (${RESUME.companyUrl})
 
 SUMMARY:
-Full Stack Web & Mobile App Developer with 2+ years of experience building scalable applications using React, React Native, Next.js, Node.js, and Flutter. Experienced with AI tools (LLMs, RAG, OpenAI API) and Industrial Automation (PLC, SCADA, OPC UA).
+${RESUME.summary}
 
-EXPERIENCE TIMELINE:
-1. Software Developer @ Uttam Infotech Global Ventures Pvt. Ltd. (Sep 2025 - Present, Mumbai - On-site)
-   - React Native, React.js, Next.js, Node.js, Python. Database mgmt (PostgreSQL, MySQL, MongoDB). Also working on Industrial Automation (PLC communication, SCADA, OPC UA integration).
-2. Software Development Intern @ Cognifyz Technologies (Aug 2025 - Sep 2025, Remote)
-   - CRUD apps, file handling, web scraping, API building.
-3. Full Stack Development Intern @ SaiKet Systems (Jul 2025 - Aug 2025, Remote)
-   - HTML, CSS, React, Node.js, MySQL/PostgreSQL, User Management System.
-4. Android Developer Intern | Flutter Developer @ Rik Consultancy (RCAS LLP) (Jun 2025 - Jul 2025, Mumbai)
-   - Flutter, Dart, Firebase, Firestore, MongoDB. Android Studio SDK/NDK integrations.
+EXPERIENCE:
+${RESUME.experience
+  .map(
+    (e) =>
+      `- ${e.role} @ ${e.company} (${e.period}${e.location ? `, ${e.location}` : ''})\n  ${e.highlights.join(' ')}`
+  )
+  .join('\n')}
 
-TOP SKILLS & TECH:
-- Programming: JavaScript, TypeScript, Python, Dart, HTML, CSS, PHP.
-- Frontend: React, React Native, Next.js, Angular, Flutter, Tailwind CSS.
-- Backend & DB: Node.js, NestJS, Express, Django, Strapi, MongoDB, PostgreSQL, MySQL, Supabase, Neon.
-- Tools & Deploy: Git, Docker, AWS EC2, Nginx, PM2, Vercel, n8n, Clerk.
-- AI & LLMs: OpenAI API, Gemini, DeepSeek, Vercel AI SDK, Ollama, RAG, Prompt Engineering, Github Copilot.
-- Automation: PLC Programming, SCADA Systems, OPC UA, Python data communication.
+PROJECTS:
+${RESUME.projects
+  .map((p) => `- ${p.title}: ${p.subtitle} [${p.tech.join(', ')}]\n  ${p.highlights.join(' ')}`)
+  .join('\n')}
 
-TOP PROJECTS:
-1. InvoiceXtract: AI-Powered Invoice Data Extraction (GPT-4o, Node.js, Next.js, Google Vision OCR). Dual AI pipeline for 98% accuracy.
-2. DermaScan AI: Face & Skin Analysis (React Native, Python, FastAPI, TensorFlow, PyTorch, MediaPipe, OpenCV). Identifies skin health metrics on mobile.
-3. SyncSpace: Real-time Collaborative SaaS (Next.js, TypeScript, Supabase, Liveblocks). Multiplayer editing with presence and live cursors.
-4. Threads: Real-time Chat App (MERN, Socket.io, Chakra UI, JWT).
-5. Socially: Scalable Social Platform (Next.js, PostgreSQL, Prisma, Clerk).
+SKILLS:
+${RESUME.skills.map((s) => `- ${s.category}: ${s.items.join(', ')}`).join('\n')}
 
-EDUCATION & CERTIFICATIONS:
-- M.Tech in Artificial Intelligence & Machine Learning (Pursuing) @ Chhatrapati Shivaji Maharaj University, Mumbai, Maharashtra (2026 - 2028)
-- B.Tech in CSE @ Chhatrapati Shivaji Maharaj University, Mumbai, Maharashtra (Nov 2021 - Jun 2025)
-- Process Visualization (PLC, HMI, SCADA) @ Udemy (Nov 2025 - Jan 2026)
-- Full Stack Development @ LiveWire (Jan 2024 - Jun 2024)
-- Diploma in Computer Applications & Advanced Excel.
+EDUCATION:
+${RESUME.education.map((e) => `- ${e.degree} — ${e.institution} (${e.period})`).join('\n')}
+
+CERTIFICATIONS:
+${RESUME.certifications.map((c) => `- ${c.title} — ${c.issuer} (${c.period})`).join('\n')}
+
+LANGUAGES:
+${RESUME.spokenLanguages.map((l) => `${l.name} (${l.level})`).join(', ')}
 `
 
-export async function POST(request) {
+interface ChatMessage {
+  type: 'user' | 'bot'
+  text: string
+}
+
+function getFallbackMeta(userMessage: string, historyLength: number): {
+  suggestions: string[]
+  showLeadPrompt: boolean
+} {
+  const q = userMessage.toLowerCase()
+
+  const isHighIntent =
+    /\b(hire|hiring|freelance|project|build|quote|price|pricing|cost|budget|rate|rates|salary|contract|collaborate|collab|work with|contact|email|call|reach|book|meeting|schedule|available|availability|connect|send|message|inquiry|consult|mvp|startup|agency)\b/.test(
+      q
+    ) ||
+    /\b(interested|need a developer|looking for|want to make|banwana|chahiye|baat|milna)\b/.test(
+      q
+    )
+
+  if (isHighIntent) {
+    return {
+      showLeadPrompt: true,
+      suggestions: [
+        'Share project scope with Sundram',
+        'Which tech stack does he prefer?',
+        'What is his typical availability?',
+      ],
+    }
+  }
+
+  if (/docextract|ocr|invoice|paddleocr|ml kit/.test(q)) {
+    return {
+      showLeadPrompt: false,
+      suggestions: [
+        'How does DocExtract work offline?',
+        'How did he cut inference 104s to 7s?',
+        'How is the cloud schema configured?',
+      ],
+    }
+  }
+
+  if (/gearguard|ppe|yolo|vision|rtsp|camera|bytetrack/.test(q)) {
+    return {
+      showLeadPrompt: false,
+      suggestions: [
+        'How does the two-tier YOLOv8 cascade work?',
+        'How are false PPE alerts eliminated?',
+        'What about RTSP & polygon ROI zones?',
+      ],
+    }
+  }
+
+  if (/uttam ai|nl-to-sql|sql|analytics|qwen|mssql/.test(q)) {
+    return {
+      showLeadPrompt: false,
+      suggestions: [
+        'How does the 5-layer SQL security work?',
+        'What is the self-healing SQL repair engine?',
+        'How does it hit under 2s latency?',
+      ],
+    }
+  }
+
+  if (/miracelle|oms|wms|ecommerce|e-commerce|razorpay|socket/.test(q)) {
+    return {
+      showLeadPrompt: false,
+      suggestions: [
+        'How do the 3 portals sync in real time?',
+        'How do RTO/RVP Razorpay refunds work?',
+        'How is warehouse RBAC handled?',
+      ],
+    }
+  }
+
+  if (/sundram tech|company|founder|ceo|agency|startup/.test(q)) {
+    return {
+      showLeadPrompt: true,
+      suggestions: [
+        'What solutions does Sundram Tech build?',
+        'How does Sundram balance both roles?',
+        'Connect with Sundram',
+      ],
+    }
+  }
+
+  if (/skill|stack|tech|language|framework|database|cloud/.test(q)) {
+    return {
+      showLeadPrompt: false,
+      suggestions: [
+        'What AI & LLM frameworks does he use?',
+        'Which computer vision tools has he shipped?',
+        'What databases does he work with?',
+      ],
+    }
+  }
+
+  if (/experience|uttam galva|cognifyz|rik|flutter|intern/.test(q)) {
+    return {
+      showLeadPrompt: false,
+      suggestions: [
+        'What ERP systems did he build at Uttam Galva?',
+        'Which AI products did he ship there?',
+        'Tell me about his Flutter internship',
+      ],
+    }
+  }
+
+  if (/education|degree|college|m\.?tech|b\.?tech|certif|udemy/.test(q)) {
+    return {
+      showLeadPrompt: false,
+      suggestions: [
+        'What is he studying in M.Tech AI & ML?',
+        'What was his Udemy certification?',
+        'What AI projects has he built?',
+      ],
+    }
+  }
+
+  return {
+    showLeadPrompt: historyLength >= 6,
+    suggestions: [
+      'What AI systems has Sundram built?',
+      'Tell me about Uttam Galva work',
+      'What is Sundram Tech Solutions?',
+    ],
+  }
+}
+
+export async function POST(request: Request) {
+  let message = ''
+  let conversationHistory: ChatMessage[] = []
+
   try {
-    const { message, conversationHistory = [] } = await request.json()
+    const body = (await request.json()) as {
+      message?: string
+      conversationHistory?: ChatMessage[]
+    }
+    message = (body.message || '').trim()
+    conversationHistory = body.conversationHistory || []
 
-    const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' })
+    if (!message) {
+      return Response.json(
+        { success: false, response: 'Please ask a question.', suggestions: [], showLeadPrompt: false },
+        { status: 400 }
+      )
+    }
 
-    // Build conversation context
-    let conversationContext = SUNDRAM_CONTEXT + '\n\nConversation History:\n'
+    const fallback = getFallbackMeta(message, conversationHistory.length)
 
-    conversationHistory.forEach(msg => {
-      conversationContext += `${msg.type === 'user' ? 'User' : 'Assistant'}: ${msg.text}\n`
+    const model = genAI.getGenerativeModel({
+      model: 'gemini-2.5-flash',
+      generationConfig: {
+        responseMimeType: 'application/json',
+        temperature: 0.4,
+      },
     })
 
-    conversationContext += `\nUser: ${message}\nAssistant:`
+    let conversationContext = `${SUNDRAM_CONTEXT}\n\nConversation History:\n`
+    conversationHistory.forEach((msg) => {
+      conversationContext += `${msg.type === 'user' ? 'User' : 'Assistant'}: ${msg.text}\n`
+    })
+    conversationContext += `\nUser: ${message}\nReturn JSON only:`
 
     const result = await model.generateContent(conversationContext)
-    const response = await result.response
-    const aiResponse = response.text()
+    const rawText = result.response.text()
+
+    let reply = rawText
+    let suggestions = fallback.suggestions
+    let showLeadPrompt = fallback.showLeadPrompt
+
+    try {
+      const parsed = JSON.parse(rawText) as {
+        reply?: string
+        suggestions?: unknown
+        showLeadPrompt?: boolean
+      }
+      if (typeof parsed.reply === 'string' && parsed.reply.trim()) {
+        reply = parsed.reply.trim()
+      }
+      if (Array.isArray(parsed.suggestions)) {
+        const cleaned = parsed.suggestions
+          .filter((s): s is string => typeof s === 'string' && s.trim().length > 0)
+          .map((s) => s.trim())
+          .slice(0, 3)
+        if (cleaned.length > 0) {
+          suggestions = cleaned
+        }
+      }
+      if (typeof parsed.showLeadPrompt === 'boolean') {
+        showLeadPrompt = parsed.showLeadPrompt || fallback.showLeadPrompt
+      }
+    } catch {
+      // Keep rawText reply and fallback contextual suggestions
+    }
 
     return Response.json({
       success: true,
-      response: aiResponse,
-      timestamp: new Date().toISOString()
+      response: reply,
+      suggestions,
+      showLeadPrompt,
+      timestamp: new Date().toISOString(),
     })
-
   } catch (error) {
     console.error('Gemini API Error:', error)
-
-    let errorMessage = "I'm having trouble connecting right now. But I can tell you that Sundram is a skilled Full Stack Developer with 2+ years of experience! You can reach him at thesundram29@gmail.com or check his GitHub at github.com/thesundram 🚀"
-
-    // Customize message for Rate Limits
-    if (error.message?.includes('429') || error.status === 429) {
-      errorMessage = "I'm receiving too many messages right now and need a quick break. Please try asking me again in a few seconds! ⏳"
-    }
-
-    // Fallback response
+    const fallback = getFallbackMeta(message, conversationHistory.length)
     return Response.json({
       success: false,
-      response: errorMessage,
-      fallback: true
+      response: `I'm having trouble connecting right now. You can reach ${RESUME.name} directly at ${RESUME.email}, or leave your details in the quick form below!`,
+      suggestions: fallback.suggestions,
+      showLeadPrompt: true,
+      fallback: true,
     })
   }
 }

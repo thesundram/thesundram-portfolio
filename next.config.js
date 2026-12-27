@@ -1,3 +1,5 @@
+const path = require('path')
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
@@ -12,10 +14,8 @@ const nextConfig = {
   compress: true,
   poweredByHeader: false,
   generateEtags: false,
-  experimental: {
-    turbopack: {
-      root: '.',
-    },
+  turbopack: {
+    root: path.resolve(__dirname),
   },
 }
 

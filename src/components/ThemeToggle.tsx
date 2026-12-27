@@ -1,36 +1,42 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import { motion } from 'framer-motion'
-import { Sun, Moon } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { Moon, Sun } from 'lucide-react'
 
-export default function ThemeToggle() {
+export default function ThemeToggle({ className = '' }: { className?: string }) {
+  const [mounted, setMounted] = useState(false)
   const [isDark, setIsDark] = useState(true)
 
   useEffect(() => {
-    if (isDark) {
-      document.documentElement.classList.remove('light')
+    setMounted(true)
+    setIsDark(document.documentElement.classList.contains('dark'))
+  }, [])
+
+  const toggleTheme = () => {
+    const nextDark = !isDark
+    setIsDark(nextDark)
+    if (nextDark) {
       document.documentElement.classList.add('dark')
+      localStorage.setItem('theme', 'dark')
     } else {
       document.documentElement.classList.remove('dark')
-      document.documentElement.classList.add('light')
+      localStorage.setItem('theme', 'light')
     }
-  }, [isDark])
+  }
 
   return (
-    <motion.button
-      onClick={() => setIsDark(!isDark)}
-      aria-label="Toggle theme"
-      whileHover={{ scale: 1.1 }}
-      whileTap={{ scale: 0.9 }}
-      className="fixed z-50 p-3 text-white transition-all duration-300 border rounded-full top-24 right-4 sm:top-24 sm:right-6 lg:top-6 bg-white/10 backdrop-blur-sm border-white/20 hover:bg-primary/20"
+    <button
+      type="button"
+      onClick={toggleTheme}
+      aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+      title={isDark ? 'Light mode' : 'Dark mode'}
+      className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-white ${className}`}
     >
-      <motion.div
-        animate={{ rotate: isDark ? 0 : 180 }}
-        transition={{ duration: 0.3 }}
-      >
-        {isDark ? <Moon size={20} /> : <Sun size={20} />}
-      </motion.div>
-    </motion.button>
+      {mounted ? (
+        isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />
+      ) : (
+        <span className="h-4 w-4" />
+      )}
+    </button>
   )
 }

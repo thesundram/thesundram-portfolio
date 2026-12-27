@@ -1,587 +1,160 @@
 'use client'
 
-import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
-import { useInView } from 'react-intersection-observer'
-import { Calendar, MapPin, Phone, Mail, Award, Code, Briefcase, ExternalLink, Eye, Atom, Zap, Palette, Wind, Circle, FileCode, Database, Link, Smartphone, Layers, Flame, Settings, GitBranch, Container, Cloud, Monitor, Cpu, Cog, Network, Factory, Server, Globe, Brain, Sparkles, Bot, Layout } from 'lucide-react'
-import Timeline from './Timeline'
-import BirthdayWish from './BirthdayWish'
+import { Award, GraduationCap, Languages } from 'lucide-react'
+import { RESUME } from '../lib/resume-data'
 
 export default function About() {
-  const [ref, inView] = useInView({
-    threshold: 0,
-    triggerOnce: true
-  })
-  const [showBirthdayWish, setShowBirthdayWish] = useState(false)
-  const [age, setAge] = useState('')
-
-  // Calculate age automatically on client side
-  useEffect(() => {
-    const calculateAge = () => {
-      const birthDate = new Date('2004-02-29')
-      const today = new Date()
-      let calculatedAge = today.getFullYear() - birthDate.getFullYear()
-      const monthDiff = today.getMonth() - birthDate.getMonth()
-
-      if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
-        calculatedAge--
-      }
-
-      return calculatedAge
-    }
-
-    setAge(calculateAge().toString() + '+ Years Old')
-  }, [])
-
-  const skillCategories = {
-    languages: [
-      { name: 'JavaScript & TypeScript', level: 'Expert', icon: Code, color: 'from-yellow-500 to-blue-500' },
-      { name: 'Python', level: 'Advanced', icon: FileCode, color: 'from-blue-600 to-cyan-500' },
-      { name: 'Dart', level: 'Intermediate', icon: Smartphone, color: 'from-blue-400 to-cyan-400' },
-      { name: 'C++ & Java', level: 'Intermediate', icon: Code, color: 'from-red-500 to-orange-500' }
-    ],
-    frontend: [
-      { name: 'React, Next.js & Redux', level: 'Expert', icon: Atom, color: 'from-cyan-400 to-blue-500' },
-      { name: 'Vue.js & Angular', level: 'Intermediate', icon: Layout, color: 'from-green-500 to-red-500' },
-      { name: 'Tailwind CSS & Bootstrap', level: 'Advanced', icon: Wind, color: 'from-teal-400 to-purple-500' },
-      { name: 'HTML5 & CSS3', level: 'Expert', icon: Palette, color: 'from-orange-500 to-pink-500' }
-    ],
-    mobile: [
-      { name: 'React Native', level: 'Advanced', icon: Smartphone, color: 'from-purple-500 to-pink-500' },
-      { name: 'Flutter', level: 'Intermediate', icon: Layers, color: 'from-blue-400 to-cyan-400' },
-      { name: 'Firebase', level: 'Advanced', icon: Flame, color: 'from-orange-400 to-yellow-400' },
-      { name: 'Expo & CLI', level: 'Advanced', icon: Settings, color: 'from-indigo-500 to-blue-500' }
-    ],
-    backend: [
-      { name: 'Node.js, Express & NestJS', level: 'Advanced', icon: Server, color: 'from-green-500 to-red-500' },
-      { name: 'REST APIs & JWT Auth', level: 'Expert', icon: Link, color: 'from-indigo-500 to-purple-500' },
-      { name: 'WebSockets & Redis', level: 'Advanced', icon: Zap, color: 'from-red-500 to-orange-500' },
-      { name: 'Payment & Meta APIs', level: 'Intermediate', icon: Globe, color: 'from-blue-500 to-blue-700' }
-    ],
-    database: [
-      { name: 'MongoDB', level: 'Advanced', icon: Database, color: 'from-green-500 to-emerald-500' },
-      { name: 'PostgreSQL & MySQL', level: 'Advanced', icon: Database, color: 'from-blue-400 to-indigo-500' },
-      { name: 'MSSQL & Redis', level: 'Advanced', icon: Database, color: 'from-red-500 to-orange-500' },
-      { name: 'Prisma ORM, Neon & Supabase', level: 'Advanced', icon: Layers, color: 'from-gray-600 to-gray-800' }
-    ],
-    ai: [
-      { name: 'LLMs, RAG & Prompt Eng.', level: 'Advanced', icon: Brain, color: 'from-purple-500 to-pink-500' },
-      { name: 'OpenAI, Gemini & DeepSeek', level: 'Advanced', icon: Sparkles, color: 'from-blue-500 to-teal-500' },
-      { name: 'Vercel AI SDK & Ollama', level: 'Intermediate', icon: Bot, color: 'from-gray-600 to-gray-800' },
-      { name: 'Antigravity, Cursor & VS Code', level: 'Advanced', icon: Monitor, color: 'from-indigo-500 to-purple-500' }
-    ],
-    tools: [
-      { name: 'Git, GitHub & Docker', level: 'Advanced', icon: Container, color: 'from-blue-500 to-cyan-600' },
-      { name: 'Vercel, Netlify & Railway', level: 'Advanced', icon: Cloud, color: 'from-purple-600 to-indigo-600' },
-      { name: 'Nginx & PM2', level: 'Advanced', icon: Server, color: 'from-green-500 to-teal-500' },
-      { name: 'Postman, Clerk & n8n', level: 'Advanced', icon: Settings, color: 'from-orange-400 to-red-500' }
-    ],
-    automation: [
-      { name: 'PLC Programming', level: 'Advanced', icon: Cpu, color: 'from-emerald-500 to-teal-500' },
-      { name: 'PLC Data Comm. (Python)', level: 'Advanced', icon: Cog, color: 'from-blue-500 to-indigo-500' },
-      { name: 'SCADA Systems', level: 'Intermediate', icon: Monitor, color: 'from-purple-500 to-violet-500' },
-      { name: 'OPC UA Protocols', level: 'Intermediate', icon: Network, color: 'from-orange-500 to-red-500' }
-    ]
-  }
-
-  const personalInfo = [
-    { icon: Calendar, label: 'Birthday', value: '29 Feb', color: 'text-blue-400' },
-    { icon: Award, label: 'Age', value: age, color: 'text-green-400' },
-    { icon: Mail, label: 'Email', value: 'Mail Now', color: 'text-red-400', link: 'mailto:thesundram29@gmail.com' },
-    { icon: Phone, label: 'Phone', value: 'Call Now', color: 'text-yellow-400', link: 'tel:+917897403349' },
-    { icon: Award, label: 'Degree', value: 'M Tech AI/ML', color: 'text-purple-400' },
-    { icon: MapPin, label: 'City', value: 'Locate Me', color: 'text-pink-400', link: 'http://maps.google.com/?q=Mumbai, India' },
-    { icon: Briefcase, label: 'Freelance', value: 'Available', color: 'text-green-400' },
-  ]
-
-  const education = [
-    {
-      period: '2026 — 2028',
-      title: 'Master of Technology in Artificial Intelligence & Machine Learning (Pursuing)',
-      company: 'Chhatrapati Shivaji Maharaj University',
-      location: 'Mumbai, Maharashtra',
-      description: 'Advanced studies in AI/ML focusing on deep learning, neural networks, and intelligent system architectures.'
-    },
-    {
-      period: 'Nov 2021 — Jun 2025',
-      title: 'Bachelor of Technology in Computer Science & Engineering',
-      company: 'Chhatrapati Shivaji Maharaj University',
-      location: 'Mumbai, Maharashtra',
-      description: 'Completed B.Tech in Computer Science & Engineering with solid foundation in computer science fundamentals, programming, and modern software development practices.'
-    },
-    {
-      period: 'Jan 2024 — Jun 2024',
-      title: 'Full Stack Development Course',
-      company: 'LiveWire Training Institute',
-      location: 'Ambernath, Maharashtra',
-      description: 'Enhanced skills in both front-end and back-end development with hands-on projects and industry best practices.'
-    },
-    {
-      period: 'Dec 2023 — Jun 2024',
-      title: 'Diploma in Computer Applications (DCA)',
-      company: 'STP Computer Education',
-      location: 'New Delhi',
-      description: 'Strengthened foundational skills in computer applications and office productivity tools.'
-    },
-    {
-      period: 'Oct 2023 — Nov 2023',
-      title: 'Advanced Excel Course',
-      company: 'STP Computer Education',
-      location: 'New Delhi',
-      description: 'Enhanced data analysis and management skills with advanced Excel techniques and functions.'
-    }
-  ]
-
-  const experience = [
-    {
-      period: 'Sep 2025 — Present',
-      title: 'Software Developer',
-      company: 'Uttam Infotech Global Ventures Pvt Ltd',
-      location: 'Mumbai, India • Full-time • On-site',
-      description: 'Developing and maintaining mobile applications using React Native, while building responsive and scalable user interfaces with React.js and Next.js. Working with backend technologies such as Node.js, Python, and REST APIs, and managing databases including PostgreSQL, MySQL, and MongoDB. Contributing to efficient, high-performance solutions as part of the development team, with hands-on involvement in full-stack and mobile development. Additionally, worked on industrial automation tasks involving PLC data communication using Python, OPC UA–based device connectivity, and basic SCADA monitoring.'
-    },
-    {
-      period: 'Aug 2025 — Oct 2025',
-      title: 'Software Developer Intern',
-      company: 'Cognifyz Technologies',
-      location: 'Remote',
-      description: 'Worked on CRUD applications, file handling, and web scraping. Enhanced problem-solving skills through real-world projects.'
-    },
-    {
-      period: 'Aug 2025 — Oct 2025',
-      title: 'Full Stack Developer Intern',
-      company: 'Codveda Technologies',
-      location: 'Remote',
-      description: 'Built scalable web applications using MERN stack, designed RESTful APIs, optimized database queries, and developed dynamic UI components.'
-    },
-    {
-      period: 'Jul 2025 — Aug 2025',
-      title: 'Full Stack Development Intern',
-      company: 'SaiKet Systems',
-      location: 'Remote',
-      description: 'Built responsive UIs with React.js, developed REST APIs using Node.js & Express, integrated databases, and created full-stack User Management System.'
-    },
-    {
-      period: 'Jun 2025 — Jul 2025',
-      title: 'App Developer Intern | Flutter Developer',
-      company: 'RCAS LLP',
-      location: 'Mumbai, India',
-      description: 'Developed cross-platform apps using Flutter & Dart, integrated Firebase and MongoDB, implemented business logic and native integrations.'
-    }
-  ]
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2
-      }
-    }
-  }
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6 }
-    }
-  }
-
   return (
-    <section id="about" className="relative py-12 pt-16 overflow-hidden sm:py-16 lg:pt-16 lg:ml-60 xl:ml-64">
-      {/* Enhanced Background Elements */}
-      <div className="absolute inset-0 bg-gradient-to-br from-gray-50 to-white dark:from-gray-900/50 dark:to-black/50 pointer-events-none"></div>
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/10 dark:bg-primary/20 rounded-full blur-[120px] animate-pulse" />
-        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-accent/10 dark:bg-accent/20 rounded-full blur-[120px] animate-pulse" />
-      </div>
-
-      {/* Floating particles */}
-      <motion.div
-        className="absolute w-4 h-4 rounded-full top-20 left-20 bg-primary/30"
-        animate={{
-          y: [-10, 10, -10],
-          x: [-5, 5, -5],
-          opacity: [0.3, 0.8, 0.3]
-        }}
-        transition={{ duration: 4, repeat: Infinity }}
-      />
-      <motion.div
-        className="absolute w-3 h-3 rounded-full bottom-32 right-32 bg-accent/40"
-        animate={{
-          y: [10, -10, 10],
-          x: [5, -5, 5],
-          opacity: [0.4, 0.9, 0.4]
-        }}
-        transition={{ duration: 5, repeat: Infinity }}
-      />
-      <div className="container relative z-10 px-4 mx-auto sm:px-6" ref={ref}>
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="mb-8 text-center sm:mb-12 md:mb-16"
-        >
-          <motion.h2
-            className="relative mb-3 text-2xl font-bold sm:mb-4 sm:text-3xl lg:text-4xl orbitron gradient-text"
-            whileHover={{
-              scale: 1.05,
-              textShadow: "0 0 20px rgba(236, 24, 57, 0.8)"
-            }}
-          >
-            About Me
-            <motion.div
-              className="absolute w-3 h-3 rounded-full -top-2 -right-4 bg-primary"
-              animate={{
-                scale: [0, 1, 0],
-                opacity: [0, 1, 0]
-              }}
-              transition={{ duration: 2, repeat: Infinity, delay: 1 }}
-            />
-          </motion.h2>
+    <section
+      id="about"
+      className="scroll-mt-16 border-t border-zinc-200 bg-zinc-50/70 py-14 dark:border-zinc-900 dark:bg-zinc-950/55 sm:py-20 lg:py-24"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+          {/* Summary */}
           <motion.div
-            className="w-16 h-0.5 mx-auto rounded-full bg-gradient-to-r from-primary to-accent sm:w-20 sm:h-1 md:w-24"
-            initial={{ width: 0 }}
-            animate={inView ? { width: 96 } : {}}
-            transition={{ delay: 0.5, duration: 0.8 }}
-          />
-        </motion.div>
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45 }}
+            className="lg:col-span-6"
+          >
+            <p className="font-mono text-xs uppercase tracking-widest text-zinc-500">
+              01 / About
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-zinc-950 dark:text-white sm:text-4xl">
+              Engineer by craft, founder by mindset.
+            </h2>
 
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate={inView ? "visible" : "hidden"}
-          className="flex flex-col gap-12 sm:gap-16 lg:gap-20"
-        >
-          {/* Left Column - Personal Info & Description */}
-          <div className="space-y-6 sm:space-y-8">
-            {/* Description */}
-            <motion.div variants={itemVariants} className="space-y-6">
-              <motion.h3
-                className="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl lg:text-3xl"
-                whileHover={{ x: 5 }}
-              >
-                I&apos;m Sundram Pandey & I am a{' '}
-                <motion.span
-                  className="gradient-text"
-                  animate={{
-                    backgroundPosition: ['0% 50%', '100% 50%', '0% 50%']
-                  }}
-                  transition={{ duration: 3, repeat: Infinity }}
-                >
-                  Engineer & Developer
-                </motion.span>
-              </motion.h3>
-
-              <div className="space-y-3 sm:space-y-4">
-                <motion.p
-                  className="relative text-sm leading-relaxed text-gray-600 dark:text-gray-300 sm:text-base md:text-lg"
-                  whileHover={{ x: 3 }}
-                >
-                  <span className="absolute top-0 font-serif text-4xl -left-4 text-primary/20">&ldquo;</span>
-                  Hello! I&apos;m <motion.span
-                    className="font-semibold text-primary"
-                    whileHover={{ scale: 1.05 }}
-                  >
-                    Sundram Pandey
-                  </motion.span>, a passionate
-                  <motion.span
-                    className="ml-1 font-semibold gradient-text"
-                    whileHover={{ scale: 1.05 }}
-                  >
-                    Software Engineer
-                  </motion.span> from Mumbai, India.
-                  I specialize in creating modern web and mobile applications that solve real-world problems.
-                  <span className="absolute bottom-0 font-serif text-4xl -right-2 text-primary/20">&rdquo;</span>
-                </motion.p>
-                <p className="text-gray-600 dark:text-gray-300">
-                  🎓 <strong>M.Tech in AI & ML </strong> from CSMU (2026-2028)<br />
-                  🎓 <strong>B.Tech in Computer Science</strong> from CSMU (2021-2025)<br />
-                  💼 <strong>2+ years</strong> of hands-on development experience<br />
-                  🚀 <strong>20+ projects</strong> delivered across web and mobile platforms<br />
-                  ⚡ <strong>Full-stack expertise</strong> in React, Node.js, React Native & Flutter
-                </p>
-                <p className="text-gray-600 dark:text-gray-300">
-                  When I&apos;m not coding, you&apos;ll find me exploring new technologies, contributing to open-source projects,
-                  or sharing knowledge with the developer community. I believe in writing clean, efficient code
-                  and creating user experiences that make a difference.
-                </p>
-              </div>
-            </motion.div>
-
-            {/* Personal Information Cards */}
-            <motion.div variants={itemVariants} className="space-y-6">
-              <h4 className="mb-6 text-xl font-semibold text-gray-900 dark:text-white">Personal Information</h4>
-
-              {/* Main Info Card */}
-              <motion.div
-                whileHover={{ scale: 1.02, y: -5 }}
-                className="relative p-6 border shadow-lg bg-white/50 dark:bg-white/5 backdrop-blur-lg rounded-xl border-gray-200 dark:border-white/20 group"
-              >
-                <motion.div
-                  className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-accent rounded-t-xl"
-                  initial={{ width: 0 }}
-                  whileInView={{ width: '100%' }}
-                  transition={{ duration: 0.8 }}
-                />
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                  {personalInfo.slice(0, 4).map((info, index) => {
-                    const Icon = info.icon
-                    return (
-                      <motion.div
-                        key={index}
-                        whileHover={{ scale: 1.02, x: 5 }}
-                        className="flex items-center p-3 space-x-3 transition-all duration-300 border rounded-lg bg-white/50 dark:bg-white/5 backdrop-blur-sm border-gray-100 dark:border-white/10 hover:border-primary/30"
-                      >
-                        <Icon size={20} className={info.color} />
-                        <div className="flex-1">
-                          <span className="text-sm text-gray-500 dark:text-gray-400">{info.label}:</span>
-                          {info.link ? (
-                            <a
-                              href={info.link}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="flex items-center space-x-2 text-gray-800 dark:text-white transition-colors duration-300 hover:text-primary group"
-                            >
-                              <span>{info.value}</span>
-                              <ExternalLink size={14} className="transition-opacity opacity-0 group-hover:opacity-100" />
-                            </a>
-                          ) : info.label === 'Birthday' ? (
-                            <div className="flex items-center space-x-2">
-                              <span className="text-gray-800 dark:text-white">{info.value}</span>
-                              <motion.button
-                                whileHover={{ scale: 1.1 }}
-                                whileTap={{ scale: 0.9 }}
-                                onClick={() => setShowBirthdayWish(true)}
-                                className="px-2 py-1 text-xs text-white transition-all duration-300 rounded-full bg-gradient-to-r from-pink-500 to-purple-500 hover:shadow-lg"
-                              >
-                                🎂 Wish
-                              </motion.button>
-                            </div>
-                          ) : (
-                            <span className="block text-gray-800 dark:text-white">{info.value}</span>
-                          )}
-                        </div>
-                      </motion.div>
-                    )
-                  })}
-                </div>
-              </motion.div>
-
-              {/* Additional Info Card */}
-              <motion.div
-                whileHover={{ scale: 1.02, y: -5 }}
-                className="p-6 border shadow-lg bg-white/50 dark:bg-white/5 backdrop-blur-lg rounded-xl border-gray-200 dark:border-white/20 group"
-              >
-                <motion.div
-                  className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-accent to-primary rounded-t-xl"
-                  initial={{ width: 0 }}
-                  whileInView={{ width: '100%' }}
-                  transition={{ duration: 0.8, delay: 0.2 }}
-                />
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-                  {personalInfo.slice(4).map((info, index) => {
-                    const Icon = info.icon
-                    return (
-                      <motion.div
-                        key={index}
-                        whileHover={{ scale: 1.02, x: 5 }}
-                        className="flex items-center p-3 space-x-3 transition-all duration-300 border rounded-lg bg-white/50 dark:bg-white/5 backdrop-blur-sm border-gray-100 dark:border-white/10 hover:border-accent/30"
-                      >
-                        <Icon size={20} className={info.color} />
-                        <div className="flex-1">
-                          <span className="text-sm text-gray-500 dark:text-gray-400">{info.label}:</span>
-                          {info.link ? (
-                            <a
-                              href={info.link}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="flex items-center space-x-2 text-gray-800 dark:text-white transition-colors duration-300 hover:text-accent group"
-                            >
-                              <span>{info.value}</span>
-                              <ExternalLink size={14} className="transition-opacity opacity-0 group-hover:opacity-100" />
-                            </a>
-                          ) : (
-                            <span className="block text-gray-800 dark:text-white">{info.value}</span>
-                          )}
-                        </div>
-                      </motion.div>
-                    )
-                  })}
-                </div>
-              </motion.div>
-
-              {/* Stats Cards */}
-              <div className="grid grid-cols-2 gap-3 mt-4 sm:gap-4 sm:mt-6 md:grid-cols-3">
-                {[
-                  { number: '5+', label: 'Internships', color: 'from-primary/20 to-accent/20', border: 'border-primary/30', icon: '🎓' },
-                  { number: '20+', label: 'Projects', color: 'from-accent/20 to-primary/20', border: 'border-accent/30', icon: '🚀' },
-                  { number: '2+', label: 'Years Experience', color: 'from-green-500/20 to-emerald-500/20', border: 'border-green-500/30', icon: '⭐' }
-                ].map((stat, index) => (
-                  <motion.div
-                    key={index}
-                    whileHover={{
-                      scale: 1.08,
-                      rotateY: index % 2 === 0 ? 5 : -5,
-                      boxShadow: '0 20px 40px rgba(236, 24, 57, 0.2)'
-                    }}
-                    className={`relative p-4 text-center border bg-gradient-to-br ${stat.color} rounded-xl ${stat.border} overflow-hidden group cursor-pointer sm:p-6`}
-                  >
-                    <motion.div
-                      className="absolute text-lg transition-opacity top-1 right-1 opacity-30 group-hover:opacity-60 sm:text-2xl sm:top-2 sm:right-2"
-                      animate={{ rotate: 360 }}
-                      transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
-                    >
-                      {stat.icon}
-                    </motion.div>
-                    <motion.div
-                      className="text-2xl font-bold gradient-text sm:text-3xl"
-                      animate={{ scale: [1, 1.05, 1] }}
-                      transition={{ duration: 2, repeat: Infinity, delay: index * 0.2 }}
-                    >
-                      {stat.number}
-                    </motion.div>
-                    <div className="text-xs text-gray-600 dark:text-gray-300 transition-colors group-hover:text-gray-900 dark:group-hover:text-white sm:text-sm">{stat.label}</div>
-
-                    <motion.div
-                      className="absolute inset-0 transition-opacity duration-300 opacity-0 bg-gradient-to-r from-primary/10 to-accent/10 group-hover:opacity-100"
-                    />
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
-
-            {/* Action Buttons */}
-            <motion.div variants={itemVariants} className="flex flex-wrap gap-3 sm:gap-4">
-              <motion.a
-                href="#contact"
-                whileHover={{ scale: 1.05, boxShadow: '0 10px 30px rgba(236, 24, 57, 0.3)' }}
-                whileTap={{ scale: 0.95 }}
-                className="inline-flex items-center px-6 py-3 space-x-2 text-sm font-semibold text-white rounded-full bg-gradient-to-r from-primary to-accent hover-lift sm:px-8 sm:py-4 sm:text-base"
-              >
-                <Briefcase size={16} className="sm:w-5 sm:h-5" />
-                <span>Hire Me</span>
-              </motion.a>
-
-              <motion.a
-                href="/cv"
-                whileHover={{ scale: 1.05, boxShadow: '0 10px 30px rgba(255, 255, 255, 0.2)' }}
-                whileTap={{ scale: 0.95 }}
-                className="inline-flex items-center px-6 py-3 space-x-2 text-sm font-semibold text-gray-900 dark:text-white transition-all duration-300 border rounded-full border-primary/30 bg-white/50 dark:bg-white/10 backdrop-blur-sm hover:bg-primary/20 sm:px-8 sm:py-4 sm:text-base"
-              >
-                <Eye size={16} className="sm:w-5 sm:h-5" />
-                <span>View CV</span>
-              </motion.a>
-            </motion.div>
-          </div>
-
-          {/* Right Column - Skills */}
-          <motion.div variants={itemVariants} className="w-full space-y-6 sm:space-y-8">
-            <div className="mb-8 text-center sm:mb-12">
-              <h3 className="mb-3 text-2xl font-bold text-gray-900 dark:text-white sm:mb-4 sm:text-3xl orbitron gradient-text">My Technical Skills</h3>
-              <div className="w-16 h-0.5 mx-auto rounded-full bg-gradient-to-r from-primary to-accent sm:w-20 sm:h-1" />
+            <div className="mt-6 space-y-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-base">
+              <p>
+                I&apos;m an <span className="font-medium text-zinc-950 dark:text-white">AI Software Developer</span> with 2+ years of experience shipping production systems end to end, from enterprise ERP and logistics platforms to e-commerce/OMS/WMS ecosystems, document intelligence, computer vision, and NL-to-SQL analytics.
+              </p>
+              <p>
+                Alongside my full-time role, I am the{' '}
+                <span className="font-medium text-zinc-950 dark:text-white">Founder &amp; CEO of Sundram Tech Solutions</span>, helping startups and growing businesses eliminate operational bottlenecks through modular architectures, secure backends, and practical AI automation.
+              </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3 w-full">
-              {Object.entries(skillCategories).map(([category, skills], categoryIndex) => (
-                <motion.div
-                  key={category}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={inView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ delay: categoryIndex * 0.2, duration: 0.6 }}
-                  whileHover={{ scale: 1.02, y: -5 }}
-
-                  className="relative flex flex-col p-6 border shadow-2xl bg-white/50 dark:bg-white/5 backdrop-blur-xl rounded-2xl border-gray-100 dark:border-white/10 hover:border-primary/30 group h-full"
+            {/* Compact Focus Areas */}
+            <div className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              {[
+                { title: 'Architecture & Roadmaps', desc: 'Scale-resilient web, mobile, and API blueprints.' },
+                { title: 'AI & Agent Workflows', desc: 'Custom LLMs, private RAG, and vision pipelines.' },
+                { title: 'Systems & Security', desc: 'Clean-code audits, tuning, and safe data flows.' },
+                { title: 'Delivery Leadership', desc: 'Agile sprints shipping zero-fluff production tech.' },
+              ].map((item) => (
+                <div
+                  key={item.title}
+                  className="rounded-xl border border-zinc-200 bg-white px-3.5 py-3 dark:border-zinc-800 dark:bg-zinc-950/60"
                 >
-                  <motion.div
-                    className={`absolute top-0 left-0 w-full h-1 rounded-t-xl ${categoryIndex % 2 === 0 ? 'bg-gradient-to-r from-primary to-accent' : 'bg-gradient-to-r from-accent to-primary'
-                      }`}
-                    initial={{ width: 0 }}
-                    whileInView={{ width: '100%' }}
-                    transition={{ delay: categoryIndex * 0.1, duration: 0.8 }}
-                  />
-
-                  <h4 className="mb-4 text-lg font-semibold capitalize text-primary">
-                    {category === 'frontend' ? 'Frontend' :
-                      category === 'backend' ? 'Backend' :
-                        category === 'languages' ? 'Programming Languages' :
-                          category === 'database' ? 'Databases' :
-                            category === 'ai' ? 'AI Tools & Concepts' :
-                              category === 'mobile' ? 'Mobile' :
-                                category === 'tools' ? 'Tools & Others' :
-                                  category === 'automation' ? 'Automation & Industrial Systems' : category}
-                  </h4>
-
-                  <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-                    {skills.map((skill, index) => (
-                      <motion.div
-                        key={index}
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        animate={inView ? { opacity: 1, scale: 1 } : {}}
-                        transition={{ delay: categoryIndex * 0.2 + index * 0.1, duration: 0.5 }}
-                        whileHover={{ scale: 1.05, y: -2 }}
-                        className="relative p-4 transition-all duration-300 border rounded-lg bg-white/50 dark:bg-white/5 backdrop-blur-sm border-gray-100 dark:border-white/10 hover:border-primary/30 group"
-                      >
-                        <div className="flex items-center space-x-3">
-                          <div className={`p-2 rounded-lg bg-gradient-to-r ${skill.color} text-white text-sm`}>
-                            <skill.icon size={16} />
-                          </div>
-                          <div className="flex-1">
-                            <div className="font-medium text-gray-800 dark:text-white transition-colors group-hover:text-primary">
-                              {skill.name}
-                            </div>
-                            <div className={`text-xs ${skill.level === 'Expert' ? 'text-green-500 dark:text-green-400' :
-                              skill.level === 'Advanced' ? 'text-blue-500 dark:text-blue-400' :
-                                'text-yellow-500 dark:text-yellow-400'
-                              }`}>
-                              {skill.level}
-                            </div>
-                          </div>
-                          <div className={`w-2 h-2 rounded-full ${skill.level === 'Expert' ? 'bg-green-400' :
-                            skill.level === 'Advanced' ? 'bg-blue-400' :
-                              'bg-yellow-400'
-                            } opacity-0 group-hover:opacity-100 transition-opacity`}></div>
-                        </div>
-
-                        {/* Hover effect */}
-                        <div className={`absolute inset-0 bg-gradient-to-r ${skill.color} opacity-0 group-hover:opacity-10 rounded-lg transition-opacity duration-300`}></div>
-                      </motion.div>
-                    ))}
+                  <div className="text-xs font-semibold text-zinc-950 dark:text-white">
+                    {item.title}
                   </div>
-                </motion.div>
+                  <div className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+                    {item.desc}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Spoken languages + company email */}
+            <div className="mt-7 flex flex-wrap items-center gap-2.5 border-t border-zinc-200 pt-5 dark:border-zinc-900">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500">
+                <Languages className="h-3.5 w-3.5" />
+                Languages:
+              </span>
+              {RESUME.spokenLanguages.map((lang) => (
+                <span
+                  key={lang.name}
+                  className="rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-xs font-medium text-zinc-700 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300"
+                >
+                  {lang.name}{' '}
+                  <span className="text-zinc-400 dark:text-zinc-500">({lang.level})</span>
+                </span>
+              ))}
+              <a
+                href={RESUME.companyEmailHref}
+                className="rounded-md border border-zinc-200 bg-white px-2.5 py-1 font-mono text-[11px] text-zinc-700 transition-colors hover:border-zinc-400 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-zinc-600 dark:hover:text-white"
+              >
+                {RESUME.companyEmail}
+              </a>
+            </div>
+          </motion.div>
+
+          {/* Education & Certification */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45, delay: 0.08 }}
+            className="space-y-6 lg:col-span-6"
+          >
+            {/* Education */}
+            <div className="rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-950/60 sm:p-6">
+              <div className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-500">
+                <GraduationCap className="h-4 w-4" />
+                Education
+              </div>
+              <div className="divide-y divide-zinc-200 dark:divide-zinc-800">
+                {RESUME.education.map((edu) => (
+                  <div key={edu.degree} className="py-4 first:pt-0 last:pb-0">
+                    <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-start">
+                      <h3 className="text-sm font-semibold text-zinc-950 dark:text-white sm:text-base">
+                        {edu.degree}
+                      </h3>
+                      <span className="shrink-0 font-mono text-xs text-zinc-500">
+                        {edu.period}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+                      {edu.institution}
+                    </p>
+                    <div className="mt-1.5 flex items-center gap-2 text-xs text-zinc-500">
+                      <span>{edu.location}</span>
+                      {edu.status && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span className="rounded border border-zinc-300 px-1.5 py-0.5 text-[11px] font-medium text-zinc-700 dark:border-zinc-700 dark:text-zinc-300">
+                            {edu.status}
+                          </span>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Certifications */}
+            <div className="rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-950/60 sm:p-6">
+              <div className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-500">
+                <Award className="h-4 w-4" />
+                Certification
+              </div>
+              {RESUME.certifications.map((cert) => (
+                <div
+                  key={cert.title}
+                  className="flex flex-col justify-between gap-1 sm:flex-row sm:items-start"
+                >
+                  <div>
+                    <h3 className="text-sm font-semibold text-zinc-950 dark:text-white sm:text-base">
+                      {cert.title}
+                    </h3>
+                    <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+                      {cert.issuer}
+                    </p>
+                  </div>
+                  <span className="shrink-0 font-mono text-xs text-zinc-500">
+                    {cert.period}
+                  </span>
+                </div>
               ))}
             </div>
           </motion.div>
-        </motion.div>
-
-        {/* Enhanced Education & Experience Timeline */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate={inView ? "visible" : "hidden"}
-          className="mt-12 sm:mt-16 md:mt-20"
-        >
-          <div className="grid gap-8 lg:gap-12 lg:grid-cols-2">
-            {/* Experience Section */}
-            <motion.div variants={itemVariants}>
-              <Timeline type="Work Experience" items={experience} />
-            </motion.div>
-
-            {/* Education Section */}
-            <motion.div variants={itemVariants}>
-              <Timeline type="Education" items={education} />
-            </motion.div>
-          </div>
-        </motion.div>
+        </div>
       </div>
-
-      <BirthdayWish
-        isOpen={showBirthdayWish}
-        onClose={() => setShowBirthdayWish(false)}
-      />
     </section>
   )
 }

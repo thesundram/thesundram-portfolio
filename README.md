@@ -1,228 +1,125 @@
-# 🚀 Sundram Pandey - Modern Portfolio
+# Sundram Pandey — Portfolio
 
-<div align="center">
+Personal portfolio and printable resume of **Sundram Pandey**, **AI Software Developer** at Uttam Galva Innovative Solutions Pvt. Ltd. and **Founder & CEO** of [Sundram Tech Solutions](https://sundramtech.com).
 
-![Next.js](https://img.shields.io/badge/Next.js-14-black?style=for-the-badge&logo=next.js)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=for-the-badge&logo=typescript)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.0-38B2AC?style=for-the-badge&logo=tailwind-css)
-![Google Gemini](https://img.shields.io/badge/Google%20Gemini-AI-8E75B2?style=for-the-badge&logo=google)
-![Vercel](https://img.shields.io/badge/Vercel-Deploy-000000?style=for-the-badge&logo=vercel)
-
-</div>
-
-A feature-rich, modern portfolio website built with Next.js 14, featuring advanced 3D elements, smooth animations, interactive components, and comprehensive functionality.
-
-## 📸 Screenshots
-
-<div align="center">
-
-| 🚀 Hero Section | 👤 About Section |
-| :---: | :---: |
-| ![Hero](public/screenshots/hero.png) | ![About](public/screenshots/about.png) |
-| **🛠️ Services Section** | **📁 Portfolio Section** |
-| ![Services](public/screenshots/services.png) | ![Portfolio](public/screenshots/portfolio.png) |
-| **💬 AI Chatbot** | **✍️ Blog Section** |
-| ![Chatbot](public/screenshots/chatbot.png) | ![Blog](public/screenshots/blog.png) |
-| **📬 Contact Section** | **🔚 Footer Section** |
-| ![Contact](public/screenshots/contact.png) | ![Footer](public/screenshots/footer.png) |
-
-</div>
-
-## ✨ Features
-
-### 🎨 UI/UX
-- **Modern 3D Depth**: Layered parallax effects and CSS perspective for a premium feel
-- **Glassmorphism Design**: Sleek, transparent UI with vibrant gradient accents
-- **Fully Responsive**: Optimized for seamless experiences on Mobile, Tablet, and Desktop
-- **Dynamic Themes**: Dark mode with customizable primary color accents
-- **Cinematic Motion**: Smooth scroll-triggered reveals and micro-animations
-- **Interactive Backgrounds**: Particle systems and synchronized mouse-parallax grids
-
-### 🌟 Interactive Components
-- **3D Hero Stack**: Multi-layered profile reveal with hardware acceleration
-- **AI Chatbot**: Intelligent assistant powered by Google Gemini AI
-- **Project Showcase**: Filterable portfolio grid with interactive 3D tilt effects
-- **GitHub Integration**: Real-time coding statistics and contribution tracking
-- **Industrial Port**: Specialized section for Industrial Automation and PLC projects
-- **Smart Contact**: Integrated form tracking with Nodemailer and visitor logging
-- **Easter Eggs**: Delightful hidden secrets for an engaging user experience
-
-### ⚡ Performance & Analytics
-- Performance monitoring
-- Loading screen with progress
-- Error boundary implementation
-- SEO optimized
-- Analytics integration
-- Back to top functionality
-- Scroll progress indicator
-
-## 🛠️ Tech Stack
-
-- **Framework:** Next.js 14.0.4
-- **Styling:** Tailwind CSS
-- **Animations:** Framer Motion
-- **3D Graphics:** Three.js, React Three Fiber, Drei
-- **UI Components:** Lucide React
-- **Email Service:** Nodemailer
-- **Notifications:** React Hot Toast
-- **Intersection Observer:** React Intersection Observer
-- **Typing Effects:** React Typed
-- **AI Integration:** Google Gemini AI (Generative AI SDK)
-
-## 🚀 Getting Started
-
-1. **Clone the repository:**
-```bash
-git clone https://github.com/thesundram/thesundramportfolio.git
-cd thesundramportfolio
-```
-
-2. **Install dependencies:**
-```bash
-npm install
-# or
-pnpm install
-# or
-yarn install
-```
-
-3. **Set up environment variables:**
-```bash
-cp .env.example .env.local
-# Add your email service credentials
-```
-
-5. **Run the development server:**
-```bash
-npm run dev
-# or
-pnpm dev
-# or
-yarn dev
-```
-
-5. **Open [http://localhost:3000](http://localhost:3000) in your browser.**
-
-## 📁 Project Structure
-
-```
-thesundramportfolio/
-├── public/
-│   ├── images/
-│   │   ├── portfolio/          # Portfolio project images
-│   │   ├── hero.webp          # Hero section image
-│   │   └── Sundram_CV.pdf     # Resume/CV file
-│   ├── favicon.ico
-│   └── manifest.json
-├── src/
-│   ├── app/
-│   │   ├── api/
-│   │   │   ├── chat/           # AI Chat API (Gemini)
-│   │   │   ├── send-contact/   # Contact form API
-│   │   │   └── send-birthday-wish/ # Birthday wish API
-│   │   ├── cv/                # CV page
-│   │   ├── globals.css        # Global styles
-│   │   ├── layout.tsx         # Root layout
-│   │   └── page.tsx           # Home page
-│   ├── components/
-│   │   ├── About.tsx          # About section
-│   │   ├── Achievements.tsx   # Achievements showcase
-│   │   ├── BackToTop.tsx      # Back to top button
-│   │   ├── BirthdayWish.tsx   # Birthday wish feature
-│   │   ├── Blog.tsx           # Blog section
-│   │   ├── ChatBot.tsx        # AI chatbot (Gemini)
-│   │   ├── CodeRain.tsx       # Matrix-style code rain
-│   │   ├── ColorSwitcher.tsx  # Theme color switcher
-│   │   ├── Contact.tsx        # Contact form
-│   │   ├── CursorTrail.tsx    # Custom cursor effects
-│   │   ├── EasterEgg.tsx      # Hidden easter eggs
-│   │   ├── FloatingElements.tsx # Floating animations
-│   │   ├── GitHubStats.tsx    # GitHub statistics
-│   │   ├── Hero.tsx           # Hero section
-│   │   ├── LiveClock.tsx      # Real-time clock
-│   │   ├── LoadingScreen.tsx  # Loading animation
-│   │   ├── Navbar.tsx         # Navigation bar
-│   │   ├── ParticleBackground.tsx # Particle system
-│   │   ├── Portfolio.tsx      # Portfolio showcase
-│   │   ├── ScrollProgress.tsx # Scroll indicator
-│   │   ├── Services.tsx       # Services section
-│   │   ├── Testimonials.tsx   # Client testimonials
-│   │   ├── ThemeToggle.tsx    # Dark/light theme
-│   │   ├── Timeline.tsx       # Experience timeline
-│   │   └── VisitorCounter.tsx # Visitor tracking
-│   └── lib/
-│       └── emailjs.ts         # Email service config
-├── .env.local                 # Environment variables
-├── .eslintrc.json            # ESLint configuration
-├── .gitignore                # Git ignore rules
-├── next.config.js            # Next.js configuration
-├── package.json              # Dependencies
-├── postcss.config.js         # PostCSS configuration
-├── tailwind.config.js        # Tailwind CSS configuration
-└── README.md                 # Project documentation
-```
-
-## 🎯 Key Sections
-
-- **Hero:** Animated introduction with 3D elements
-- **About:** Personal information and skills
-- **Services:** Professional services offered
-- **Portfolio:** Project showcase with live demos
-- **Timeline:** Professional experience
-- **Achievements:** Certifications and awards
-- **Testimonials:** Client feedback
-- **Blog:** Technical articles and insights
-- **Contact:** Multi-channel communication
-
-## 🔧 Customization
-
-1. **Personal Information:** Update details in respective components
-2. **Styling:** Modify `tailwind.config.js` for colors and themes
-3. **Images:** Replace images in `public/images/`
-4. **Content:** Update text content in component files
-5. **API Keys:** Configure email service in `.env.local`
-
-## 📦 Build & Deployment
-
-```bash
-# Build for production
-npm run build
-
-# Start production server
-npm start
-
-# Lint code
-npm run lint
-```
-
-### Deploy on Vercel
-
-1. Push to GitHub
-2. Connect repository to Vercel
-3. Configure environment variables
-4. Deploy automatically
-
-## 🌟 Performance Features
-
-- **Image Optimization:** Next.js automatic image optimization
-- **Code Splitting:** Automatic code splitting for faster loads
-- **SEO:** Meta tags and structured data
-- **PWA Ready:** Manifest and service worker support
-- **Analytics:** Built-in performance monitoring
-
-## 📧 Contact
-
-- **Email:** [thesundram29@gmail.com](mailto:thesundram29@gmail.com)
-- **LinkedIn:** [linkedin.com/in/thesundram](https://linkedin.com/in/thesundram)
-- **GitHub:** [github.com/thesundram](https://github.com/thesundram)
-- **Instagram:** [instagram.com/the.sun29](https://instagram.com/the.sun29)
-- **Facebook:** [facebook.com/thesundram29](https://www.facebook.com/thesundram29)
-- **Portfolio:** [Live Demo](https://thesundram.vercel.app)
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
+**Live:** [thesundram.vercel.app](https://thesundram.vercel.app) · **Resume:** [/cv](https://thesundram.vercel.app/cv)
 
 ---
 
-**Built with ❤️ by Sundram Pandey** | © 2026 All Rights Reserved
+## Highlights
+
+- **Minimal Monochrome Design** — Pure black (`#000`) dark mode and crisp white (`#fff`) light mode with `localStorage` persistence and zero-flash hydration.
+- **Interactive Latent Field** — Custom DPR-sharp HTML5 `<canvas>` crosshair matrix in the Hero with magnetic cursor focus, autonomous inference-wave ripples, and click/tap pulses (`prefers-reduced-motion` aware, pauses when tab is hidden).
+- **Single Source of Truth** — Experience, projects, skills, education, certifications, and links live in `src/lib/resume-data.ts` and power `/`, `/cv`, email templates, structured data, and the AI assistant.
+- **Featured Project Case Studies** — Architectural previews, domain filtering (`All`, `AI & Vision`, `Full Stack`), key metrics, and a keyboard-accessible modal (`bottom-sheet` on mobile) for **DocExtract**, **GearGuard AI**, **Uttam AI**, and **Miracelle**.
+- **AI Assistant (`Ask AI`)** — Lazy-loaded monochrome chat widget powered by Gemini 2.5 Flash with contextual follow-up suggestions (structured JSON) and smart inline lead capture.
+- **Contact Pipeline** — Working contact form backed by Nodemailer (`smtp.gmail.com:465`) sending a formatted notification email to the owner and an auto-confirmation email to the sender.
+- **SEO & Performance** — Self-hosted Google Fonts (`Outfit`, `Space Grotesk`), `robots.ts`, `sitemap.ts`, `Person` JSON-LD schema, canonical metadata, route-level `/cv` metadata, and custom geometric SVG/PNG/ICO brand icons.
+- **Mobile Ready** — Responsive layout tuned for `320px+` screens, `100dvh` chat panel, `16px` mobile inputs to avoid iOS auto-zoom, and safe bottom footer clearance.
+
+---
+
+## Tech Stack
+
+| Layer | Technologies |
+| --- | --- |
+| Framework | Next.js `16.5.3` (App Router, Turbopack), React `19.3.1`, TypeScript |
+| Styling | Tailwind CSS `3`, custom CSS print styles (`@media print` for A4 resume) |
+| Motion & Icons | Framer Motion, Lucide React, Sonner |
+| AI Assistant | Google Generative AI SDK (`gemini-2.5-flash`) |
+| Email | Nodemailer (Gmail SMTP over SSL) |
+| Data Viz | `react-github-calendar` (adaptive monochrome theme) |
+| Deployment | Vercel |
+
+---
+
+## Project Structure
+
+```text
+src/
+├── app/
+│   ├── api/
+│   │   ├── chat/route.ts          # Gemini AI assistant + contextual suggestions
+│   │   └── send-contact/route.ts  # Admin notification + sender confirmation emails
+│   ├── cv/
+│   │   ├── layout.tsx             # /cv SEO metadata
+│   │   └── page.tsx               # Printable A4 resume
+│   ├── globals.css
+│   ├── icon.svg                   # Custom geometric logo mark
+│   ├── layout.tsx                 # Fonts, metadata, JSON-LD, theme init script
+│   ├── page.tsx                   # Home page
+│   ├── robots.ts                  # /robots.txt
+│   └── sitemap.ts                 # /sitemap.xml
+├── components/
+│   ├── About.tsx
+│   ├── AskAI.tsx
+│   ├── BrandMark.tsx
+│   ├── Contact.tsx
+│   ├── Experience.tsx
+│   ├── Footer.tsx
+│   ├── GitHubStats.tsx
+│   ├── Hero.tsx
+│   ├── LatentField.tsx
+│   ├── Navbar.tsx
+│   ├── Portfolio.tsx
+│   ├── Skills.tsx
+│   └── ThemeToggle.tsx
+└── lib/
+    └── resume-data.ts             # Single source of truth for portfolio & CV content
+```
+
+---
+
+## Getting Started
+
+### 1. Install dependencies
+
+```bash
+pnpm install
+```
+
+### 2. Configure environment variables
+
+Create a `.env.local` file in the project root:
+
+```env
+EMAIL_USER=your-email@gmail.com
+EMAIL_PASS=your-16-char-gmail-app-password
+GEMINI_API_KEY=your-gemini-api-key
+```
+
+> **Note:** For Gmail SMTP, enable 2-Step Verification and generate a 16-character App Password. Spaces are stripped automatically by `/api/send-contact`.
+
+### 3. Run locally
+
+```bash
+pnpm dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) (and `/cv` for the printable resume).
+
+### 4. Production build
+
+```bash
+pnpm run build
+pnpm start
+```
+
+---
+
+## Deployment (Vercel)
+
+1. Push the repository to GitHub.
+2. Import the project into Vercel.
+3. Add `EMAIL_USER`, `EMAIL_PASS`, and `GEMINI_API_KEY` under **Project Settings → Environment Variables**.
+4. Deploy. `sitemap.xml` and `robots.txt` are generated automatically.
+
+---
+
+## Connect
+
+- **Portfolio:** [thesundram.vercel.app](https://thesundram.vercel.app)
+- **Company:** [sundramtech.com](https://sundramtech.com)
+- **GitHub:** [github.com/thesundram](https://github.com/thesundram)
+- **LinkedIn:** [linkedin.com/in/thesundram](https://linkedin.com/in/thesundram)
+- **Email:** [thesundram29@gmail.com](mailto:thesundram29@gmail.com)

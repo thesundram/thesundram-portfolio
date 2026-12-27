@@ -49,7 +49,7 @@ export default function GitHubStats() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-zinc-500">
+            <p className="font-mono text-xs uppercase tracking-widest text-zinc-600 dark:text-zinc-400">
               05 / Open Source
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-zinc-950 dark:text-white sm:text-4xl">

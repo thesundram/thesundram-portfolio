@@ -14,14 +14,14 @@ export default function Footer() {
           <span className="font-display text-sm font-semibold text-zinc-950 dark:text-white">
             {RESUME.name}
           </span>
-          <span className="text-xs text-zinc-500">
+          <span className="text-xs text-zinc-600 dark:text-zinc-400">
             © {year} · {RESUME.city}
           </span>
         </div>
 
         <nav
           aria-label="Footer navigation"
-          className="flex flex-wrap items-center justify-center gap-5 text-xs font-medium text-zinc-500"
+          className="flex flex-wrap items-center justify-center gap-5 text-xs font-medium text-zinc-600 dark:text-zinc-400"
         >
           <a href="#about" className="transition-colors hover:text-zinc-950 dark:hover:text-white">
             About

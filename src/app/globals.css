@@ -56,6 +56,11 @@
   background: rgba(113, 113, 122, 0.6);
 }
 
+/* Disable non-composited fill animation inside GitHub calendar SVG */
+.react-activity-calendar rect {
+  animation: none !important;
+}
+
 /* Print styles for /cv page */
 @media print {
   @page {

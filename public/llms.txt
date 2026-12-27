@@ -1,0 +1,27 @@
+# Sundram Pandey
+
+> AI Software Developer at Uttam Galva Innovative Solutions Pvt. Ltd. and Founder & CEO of Sundram Tech Solutions. Based in Mumbai, Maharashtra, India.
+
+## Key Links
+- Portfolio: https://thesundram.vercel.app
+- Resume: https://thesundram.vercel.app/cv
+- Company: https://sundramtech.com
+- GitHub: https://github.com/thesundram
+- LinkedIn: https://linkedin.com/in/thesundram
+- Email: thesundram29@gmail.com
+- Company Email: sundram@sundramtech.com
+
+## Focus Areas
+- Full-stack web and mobile systems (Next.js, React, React Native, Flutter, Node.js, FastAPI)
+- Enterprise ERP, logistics, and e-commerce/OMS/WMS platforms
+- AI systems: Document intelligence (OCR + LLMs), real-time computer vision (YOLOv8, ByteTrack, RTSP), NL-to-SQL analytics, RAG, and AI agents
+
+## Selected Projects
+- **DocExtract**: Full-stack and offline-first Flutter document intelligence platform (96% field accuracy, 98.4% device scan success rate, 104s to 7s inference speedup).
+- **GearGuard AI**: Real-time industrial PPE detection across USB and RTSP CCTV streams (YOLOv8, ByteTrack, polygon ROI intrusion detection, <150ms dashboard streaming).
+- **Uttam AI**: Production NL-to-SQL analytics chatbot on a 25-table MS SQL Server schema (100+ manual SQL reports replaced, P95 under 2s, 5-layer query security).
+- **Miracelle**: Distributed e-commerce storefront, OMS, and WMS ecosystem deployed on AWS with real-time Socket.io sync and automated Razorpay reverse-logistics refunds.
+
+## Education
+- M.Tech in Artificial Intelligence & Machine Learning (2026–2028, In Progress) — Chhatrapati Shivaji Maharaj University
+- B.Tech in Computer Science & Engineering (2021–2025) — Chhatrapati Shivaji Maharaj University

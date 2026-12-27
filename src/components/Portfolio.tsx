@@ -179,7 +179,7 @@ export default function Portfolio() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8 flex flex-col justify-between gap-5 sm:mb-12 sm:flex-row sm:items-end sm:gap-6">
           <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-zinc-500">
+            <p className="font-mono text-xs uppercase tracking-widest text-zinc-600 dark:text-zinc-400">
               03 / Selected Work
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-zinc-950 dark:text-white sm:text-4xl">

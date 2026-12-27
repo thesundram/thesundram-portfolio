@@ -20,7 +20,7 @@ export default function About() {
             transition={{ duration: 0.45 }}
             className="lg:col-span-6"
           >
-            <p className="font-mono text-xs uppercase tracking-widest text-zinc-500">
+            <p className="font-mono text-xs uppercase tracking-widest text-zinc-600 dark:text-zinc-400">
               01 / About
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-zinc-950 dark:text-white sm:text-4xl">

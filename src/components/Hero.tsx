@@ -32,7 +32,7 @@ export default function Hero() {
                 </span>
                 {RESUME.availability}
               </span>
-              <span className="inline-flex items-center gap-1.5 text-zinc-500 dark:text-zinc-400">
+              <span className="inline-flex items-center gap-1.5 text-zinc-600 dark:text-zinc-400">
                 <MapPin className="h-3.5 w-3.5" />
                 {RESUME.city}
               </span>
@@ -46,7 +46,7 @@ export default function Hero() {
               {RESUME.title}
             </p>
 
-            <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-zinc-500 dark:text-zinc-400">
+            <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-zinc-600 dark:text-zinc-400">
               <span>Founder &amp; CEO at</span>
               <a
                 href={RESUME.companyUrl}
@@ -148,9 +148,9 @@ export default function Hero() {
                   className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_78%_80%_at_50%_40%,transparent_52%,rgba(0,0,0,0.72)_96%,#000_100%)]"
                 />
               </div>
-              <div className="flex items-center justify-between gap-2 border-t border-zinc-200 bg-white px-3.5 py-3 text-xs text-zinc-500 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400 sm:px-4">
+              <div className="flex items-center justify-between gap-2 border-t border-zinc-200 bg-white px-3.5 py-3 text-xs text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400 sm:px-4">
                 <span className="truncate font-medium text-zinc-950 dark:text-zinc-200">Uttam Galva Innovative Solutions</span>
-                <span className="shrink-0 font-mono text-[11px] text-zinc-500">AI Software Dev</span>
+                <span className="shrink-0 font-mono text-[11px] text-zinc-600 dark:text-zinc-400">AI Software Dev</span>
               </div>
             </div>
           </div>
@@ -166,7 +166,7 @@ export default function Hero() {
               <div className="font-display text-2xl font-bold tracking-tight text-zinc-950 dark:text-white sm:text-3xl">
                 {stat.value}
               </div>
-              <div className="mt-1 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+              <div className="mt-1 text-xs font-medium text-zinc-600 dark:text-zinc-400">
                 {stat.label}
               </div>
             </div>

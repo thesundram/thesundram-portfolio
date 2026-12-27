@@ -355,7 +355,7 @@ export default function AskAI() {
                       Online
                     </span>
                   </div>
-                  <div className="text-[11px] text-zinc-500">
+                  <div className="text-[11px] text-zinc-600 dark:text-zinc-400">
                     Sundram&apos;s portfolio assistant
                   </div>
                 </div>
@@ -368,7 +368,7 @@ export default function AskAI() {
                     onClick={() => openLeadCapture()}
                     aria-label="Contact Sundram"
                     title="Send inquiry to Sundram"
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:hover:bg-zinc-900 dark:hover:text-white"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-white"
                   >
                     <Mail className="h-3.5 w-3.5" />
                   </button>
@@ -379,7 +379,7 @@ export default function AskAI() {
                     onClick={handleReset}
                     aria-label="Reset conversation"
                     title="Reset chat"
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:hover:bg-zinc-900 dark:hover:text-white"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-white"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
                   </button>
@@ -388,7 +388,7 @@ export default function AskAI() {
                   type="button"
                   onClick={() => setIsOpen(false)}
                   aria-label="Close AI chat"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:hover:bg-zinc-900 dark:hover:text-white"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-white"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -508,7 +508,7 @@ export default function AskAI() {
                           <div className="text-xs font-semibold text-zinc-950 dark:text-white">
                             Connect with Sundram
                           </div>
-                          <div className="text-[10px] text-zinc-500">
+                          <div className="text-[10px] text-zinc-600 dark:text-zinc-400">
                             Sent straight to his inbox
                           </div>
                         </div>

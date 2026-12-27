@@ -60,16 +60,16 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-200 ${
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${
         scrolled
           ? 'border-b border-zinc-200/80 bg-white/85 backdrop-blur-md dark:border-zinc-800/80 dark:bg-black/85'
           : 'border-b border-transparent bg-white/60 backdrop-blur-sm dark:bg-black/60'
       }`}
     >
-      {/* Subtle scroll progress hairline */}
+      {/* Subtle scroll progress hairline (GPU-composited) */}
       <div
-        className="pointer-events-none absolute bottom-0 left-0 h-px bg-zinc-950 transition-[width] duration-75 dark:bg-white"
-        style={{ width: `${scrollProgress}%` }}
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left bg-zinc-950 transition-transform duration-75 dark:bg-white"
+        style={{ transform: `scaleX(${scrollProgress / 100})` }}
       />
 
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">

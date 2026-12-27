@@ -103,7 +103,7 @@ export default function GitHubStats() {
             <div className="h-32 animate-pulse rounded-lg bg-zinc-100 dark:bg-zinc-900" />
           )}
         </div>
-        <p className="mt-2 text-right font-mono text-[10px] text-zinc-400 sm:hidden">
+        <p className="mt-2 text-right font-mono text-[10px] text-zinc-600 dark:text-zinc-400 sm:hidden">
           Swipe horizontally to view full year →
         </p>
       </div>

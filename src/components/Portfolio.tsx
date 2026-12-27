@@ -17,7 +17,7 @@ function ProjectPreview({ type }: { type: ProjectItem['diagramType'] }) {
       <div className="relative flex min-h-[168px] w-full items-center justify-center overflow-hidden border-b border-zinc-200 bg-zinc-50 p-3.5 dark:border-zinc-800 dark:bg-black sm:h-44 sm:p-5">
         <div className="grid w-full max-w-sm grid-cols-11 items-center gap-1.5 font-mono text-[9px] sm:gap-2 sm:text-[10px]">
           <div className="col-span-5 rounded-lg border border-zinc-200 bg-white p-3 dark:border-zinc-800 dark:bg-zinc-950">
-            <div className="mb-2 flex items-center justify-between text-zinc-500">
+            <div className="mb-2 flex items-center justify-between text-zinc-600 dark:text-zinc-400">
               <span>INVOICE.PDF</span>
               <FileText className="h-3 w-3" />
             </div>
@@ -28,12 +28,12 @@ function ProjectPreview({ type }: { type: ProjectItem['diagramType'] }) {
               <div className="h-1.5 w-2/3 rounded border border-zinc-950/30 bg-zinc-300 dark:border-white/30 dark:bg-zinc-700" />
             </div>
           </div>
-          <div className="col-span-1 text-center text-zinc-400">→</div>
+          <div className="col-span-1 text-center text-zinc-600 dark:text-zinc-400">→</div>
           <div className="col-span-5 rounded-lg border border-zinc-200 bg-white p-3 dark:border-zinc-800 dark:bg-zinc-950">
             <div className="mb-1.5 text-[9px] font-semibold text-zinc-950 dark:text-white">
               {'{ json_output }'}
             </div>
-            <div className="space-y-1 text-[9px] text-zinc-500 dark:text-zinc-400">
+            <div className="space-y-1 text-[9px] text-zinc-600 dark:text-zinc-400">
               <div className="truncate">gstin: &quot;27AA…&quot;</div>
               <div className="truncate">items: [6 rows]</div>
               <div className="truncate text-emerald-600 dark:text-emerald-400">conf: 96.0%</div>
@@ -48,7 +48,7 @@ function ProjectPreview({ type }: { type: ProjectItem['diagramType'] }) {
     return (
       <div className="relative flex min-h-[168px] w-full items-center justify-center overflow-hidden border-b border-zinc-200 bg-zinc-50 p-3.5 dark:border-zinc-800 dark:bg-black sm:h-44 sm:p-5">
         <div className="relative h-full w-full max-w-sm rounded-lg border border-zinc-200 bg-white p-3 font-mono text-[9px] dark:border-zinc-800 dark:bg-zinc-950 sm:text-[10px]">
-          <div className="flex items-center justify-between text-zinc-500">
+          <div className="flex items-center justify-between text-zinc-600 dark:text-zinc-400">
             <span className="inline-flex items-center gap-1.5">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
               RTSP · CAM-04
@@ -65,7 +65,7 @@ function ProjectPreview({ type }: { type: ProjectItem['diagramType'] }) {
                 key={item.label}
                 className="rounded border border-dashed border-zinc-300 px-2 py-2.5 text-center dark:border-zinc-700"
               >
-                <div className="text-[9px] text-zinc-500">{item.label}</div>
+                <div className="text-[9px] text-zinc-600 dark:text-zinc-400">{item.label}</div>
                 <div
                   className={`mt-0.5 text-[10px] font-semibold ${
                     item.ok
@@ -78,7 +78,7 @@ function ProjectPreview({ type }: { type: ProjectItem['diagramType'] }) {
               </div>
             ))}
           </div>
-          <div className="mt-2.5 flex items-center justify-between text-[9px] text-zinc-400">
+          <div className="mt-2.5 flex items-center justify-between text-[9px] text-zinc-600 dark:text-zinc-400">
             <span className="inline-flex items-center gap-1">
               <ShieldCheck className="h-3 w-3" /> YOLOv8 + ByteTrack
             </span>
@@ -93,7 +93,7 @@ function ProjectPreview({ type }: { type: ProjectItem['diagramType'] }) {
     return (
       <div className="relative flex min-h-[168px] w-full items-center justify-center overflow-hidden border-b border-zinc-200 bg-zinc-50 p-3.5 dark:border-zinc-800 dark:bg-black sm:h-44 sm:p-5">
         <div className="w-full max-w-sm space-y-2 rounded-lg border border-zinc-200 bg-white p-3 font-mono text-[9px] dark:border-zinc-800 dark:bg-zinc-950 sm:text-[10px]">
-          <div className="flex items-center gap-1.5 text-zinc-500">
+          <div className="flex items-center gap-1.5 text-zinc-600 dark:text-zinc-400">
             <Sparkles className="h-3 w-3 shrink-0" />
             <span className="truncate">&quot;Show stock aging &gt; 60 days&quot;</span>
           </div>
@@ -117,7 +117,7 @@ function ProjectPreview({ type }: { type: ProjectItem['diagramType'] }) {
   return (
     <div className="relative flex min-h-[168px] w-full items-center justify-center overflow-hidden border-b border-zinc-200 bg-zinc-50 p-3.5 dark:border-zinc-800 dark:bg-black sm:h-44 sm:p-5">
       <div className="w-full max-w-sm rounded-lg border border-zinc-200 bg-white p-3 font-mono text-[9px] dark:border-zinc-800 dark:bg-zinc-950 sm:text-[10px]">
-        <div className="mb-3 flex items-center justify-between text-zinc-500">
+        <div className="mb-3 flex items-center justify-between text-zinc-600 dark:text-zinc-400">
           <span className="inline-flex items-center gap-1.5">
             <ShoppingBag className="h-3 w-3" />
             MIRACELLE
@@ -140,7 +140,7 @@ function ProjectPreview({ type }: { type: ProjectItem['diagramType'] }) {
             </div>
           ))}
         </div>
-        <div className="mt-2.5 text-center text-[9px] text-zinc-400">
+        <div className="mt-2.5 text-center text-[9px] text-zinc-600 dark:text-zinc-400">
           MySQL · Barcode Dispatch · Razorpay RTO/RVP
         </div>
       </div>
@@ -216,7 +216,7 @@ export default function Portfolio() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.4, delay: index * 0.05 }}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white transition-all hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-950/60 dark:hover:border-zinc-600"
+              className="group flex flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-950/60 dark:hover:border-zinc-600"
             >
               <ProjectPreview type={project.diagramType} />
 
@@ -226,7 +226,7 @@ export default function Portfolio() {
                     <h3 className="font-display text-xl font-semibold text-zinc-950 dark:text-white">
                       {project.title}
                     </h3>
-                    <p className="mt-1 text-xs font-medium text-zinc-500">
+                    <p className="mt-1 text-xs font-medium text-zinc-600 dark:text-zinc-400">
                       {project.subtitle}
                     </p>
                   </div>
@@ -246,7 +246,7 @@ export default function Portfolio() {
                       <div className="font-mono text-sm font-semibold text-zinc-950 dark:text-white">
                         {metric.value}
                       </div>
-                      <div className="text-[11px] text-zinc-500">{metric.label}</div>
+                      <div className="text-[11px] text-zinc-600 dark:text-zinc-400">{metric.label}</div>
                     </div>
                   ))}
                 </div>
@@ -262,7 +262,7 @@ export default function Portfolio() {
                     </span>
                   ))}
                   {project.tech.length > 6 && (
-                    <span className="rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[11px] text-zinc-500 dark:border-zinc-800 dark:bg-black">
+                    <span className="rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[11px] text-zinc-600 dark:border-zinc-800 dark:bg-black dark:text-zinc-400">
                       +{project.tech.length - 6}
                     </span>
                   )}
@@ -278,7 +278,7 @@ export default function Portfolio() {
                     Read case study
                     <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </button>
-                  <span className="text-xs text-zinc-400">{project.category}</span>
+                  <span className="text-xs text-zinc-600 dark:text-zinc-400">{project.category}</span>
                 </div>
               </div>
             </motion.article>
@@ -309,7 +309,7 @@ export default function Portfolio() {
             >
               <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-zinc-200 bg-white/95 px-5 py-4 backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-950/95 sm:px-6 sm:py-5">
                 <div>
-                  <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                     {selectedProject.category} · {selectedProject.role}
                   </span>
                   <h3
@@ -318,7 +318,7 @@ export default function Portfolio() {
                   >
                     {selectedProject.title}
                   </h3>
-                  <p className="mt-0.5 text-sm text-zinc-500">{selectedProject.subtitle}</p>
+                  <p className="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">{selectedProject.subtitle}</p>
                 </div>
                 <button
                   type="button"
@@ -338,13 +338,13 @@ export default function Portfolio() {
                       <div className="font-mono text-base font-bold text-zinc-950 dark:text-white">
                         {m.value}
                       </div>
-                      <div className="text-[11px] text-zinc-500">{m.label}</div>
+                      <div className="text-[11px] text-zinc-600 dark:text-zinc-400">{m.label}</div>
                     </div>
                   ))}
                 </div>
 
                 {/* Engineering Highlights */}
-                <h4 className="mt-6 text-xs font-semibold uppercase tracking-wider text-zinc-500">
+                <h4 className="mt-6 text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                   Architecture & Impact
                 </h4>
                 <ul className="mt-3 space-y-3 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
@@ -357,7 +357,7 @@ export default function Portfolio() {
                 </ul>
 
                 {/* Stack */}
-                <h4 className="mt-6 text-xs font-semibold uppercase tracking-wider text-zinc-500">
+                <h4 className="mt-6 text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                   Technology Stack
                 </h4>
                 <div className="mt-3 flex flex-wrap gap-1.5">

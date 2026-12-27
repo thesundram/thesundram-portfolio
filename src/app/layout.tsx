@@ -1,5 +1,6 @@
 import './globals.css'
 import { Toaster } from 'sonner'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Outfit, Space_Grotesk } from 'next/font/google'
 import type { Metadata, Viewport } from 'next'
 import { RESUME } from '../lib/resume-data'
@@ -168,6 +169,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="antialiased bg-white text-zinc-950 dark:bg-black dark:text-zinc-50">
         <Toaster position="bottom-right" richColors />
         {children}
+        <SpeedInsights />
       </body>
     </html>
   )

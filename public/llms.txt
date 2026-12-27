@@ -2,19 +2,17 @@
 
 > AI Software Developer at Uttam Galva Innovative Solutions Pvt. Ltd. and Founder & CEO of Sundram Tech Solutions. Based in Mumbai, Maharashtra, India.
 
-## Key Links
-- Portfolio: https://thesundram.vercel.app
-- Resume: https://thesundram.vercel.app/cv
-- Company: https://sundramtech.com
-- GitHub: https://github.com/thesundram
-- LinkedIn: https://linkedin.com/in/thesundram
-- Email: thesundram29@gmail.com
-- Company Email: sundram@sundramtech.com
+## Key Pages
+- [Portfolio](https://thesundram.vercel.app): Full overview of experience, featured AI/ERP projects, technical skills, GitHub activity, and contact.
+- [Resume (CV)](https://thesundram.vercel.app/cv): Printable A4 resume with experience, production systems, education, and certifications.
+- [Sitemap](https://thesundram.vercel.app/sitemap.xml): XML sitemap of indexed pages.
 
-## Focus Areas
-- Full-stack web and mobile systems (Next.js, React, React Native, Flutter, Node.js, FastAPI)
-- Enterprise ERP, logistics, and e-commerce/OMS/WMS platforms
-- AI systems: Document intelligence (OCR + LLMs), real-time computer vision (YOLOv8, ByteTrack, RTSP), NL-to-SQL analytics, RAG, and AI agents
+## Profiles & Company
+- [Sundram Tech Solutions](https://sundramtech.com): Remote-first custom software and AI solutions company founded by Sundram Pandey.
+- [GitHub](https://github.com/thesundram): Open-source repositories and activity.
+- [LinkedIn](https://linkedin.com/in/thesundram): Professional profile and work history.
+- [Email Sundram](mailto:thesundram29@gmail.com): Direct personal contact (`thesundram29@gmail.com`).
+- [Company Email](mailto:sundram@sundramtech.com): Sundram Tech Solutions contact (`sundram@sundramtech.com`).
 
 ## Selected Projects
 - **DocExtract**: Full-stack and offline-first Flutter document intelligence platform (96% field accuracy, 98.4% device scan success rate, 104s to 7s inference speedup).

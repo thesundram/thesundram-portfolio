@@ -396,7 +396,7 @@ export default function AskAI() {
             </div>
 
             {/* Messages */}
-            <div className="flex-1 space-y-3.5 overflow-y-auto px-4 py-4">
+            <div className="flex-1 space-y-3.5 overflow-y-auto overscroll-contain px-4 py-4">
               {messages.map((msg, index) => (
                 <div key={msg.id} className="space-y-2">
                   <div

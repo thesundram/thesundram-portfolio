@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
@@ -20,18 +20,31 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('')
-  const [scrollProgress, setScrollProgress] = useState(0)
+  const progressRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const onScroll = () => {
+    let rafId = 0
+    const update = () => {
+      rafId = 0
       const y = window.scrollY
-      setScrolled(y > 16)
+      setScrolled((prev) => (prev === (y > 16) ? prev : y > 16))
       const docHeight = document.documentElement.scrollHeight - window.innerHeight
-      setScrollProgress(docHeight > 0 ? Math.min(100, (y / docHeight) * 100) : 0)
+      const ratio = docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${ratio})`
+      }
     }
-    onScroll()
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(update)
+    }
+    update()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    window.addEventListener('resize', onScroll, { passive: true })
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
   }, [])
 
   useEffect(() => {
@@ -66,10 +79,11 @@ export default function Navbar() {
           : 'border-b border-transparent bg-white/60 backdrop-blur-sm dark:bg-black/60'
       }`}
     >
-      {/* Subtle scroll progress hairline (GPU-composited) */}
+      {/* Subtle scroll progress hairline (GPU-composited, zero React re-renders) */}
       <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left bg-zinc-950 transition-transform duration-75 dark:bg-white"
-        style={{ transform: `scaleX(${scrollProgress / 100})` }}
+        ref={progressRef}
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left bg-zinc-950 will-change-transform dark:bg-white"
+        style={{ transform: 'scaleX(0)' }}
       />
 
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">

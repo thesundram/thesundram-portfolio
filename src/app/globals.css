@@ -5,6 +5,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -13,7 +14,8 @@
     font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
     background-color: #ffffff;
     color: #09090b;
-    overflow-x: hidden;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
     transition: background-color 0.2s ease, color 0.2s ease;
   }
 

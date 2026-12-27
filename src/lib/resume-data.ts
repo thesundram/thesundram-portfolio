@@ -16,6 +16,7 @@ export interface ProjectItem {
   category: 'AI & Vision' | 'Full Stack'
   role: string
   status: string
+  accessNote?: string
   summary: string
   tech: string[]
   metrics: { label: string; value: string }[]
@@ -64,7 +65,7 @@ export const RESUME = {
   companyEmail: 'sundram@sundramtech.com',
   companyEmailHref: 'mailto:sundram@sundramtech.com',
   portfolioUrl: 'https://thesundram.vercel.app',
-  availability: 'Open to opportunities',
+  availability: 'Open to roles & AI consulting',
   summary:
     'AI Software Developer with 2+ years of experience shipping production systems end to end, and Founder & CEO of Sundram Tech Solutions. Works across React, Next.js, React Native, Flutter, Node.js, and FastAPI with MongoDB, PostgreSQL, MySQL, and MS SQL Server to build enterprise ERP, OMS/WMS, document intelligence, computer vision, and LLM/RAG products. Combines hands-on technical architecture with engineering leadership to turn complex business needs into fast, secure, zero-fluff software.',
 
@@ -161,7 +162,7 @@ export const RESUME = {
         'Mobile: developed a fully offline extraction engine with Flutter and Google ML Kit text recognition at ~1,000ms per page with zero cloud API cost, plus parsers for 6+ steel-mill invoice formats and an on-device template memory service that learns vendor patterns.',
         'Benchmarked 15+ OCR/LLM configurations (PaddleOCR, RapidOCR, Qwen2.5), fixed a oneDNN multithread crash and added RAM-cached inference (104s to 7s), reaching 96% field accuracy on 20+ templates and a 98.4% success rate across 63 real device scans.',
       ],
-      liveUrl: 'https://thesundram.vercel.app',
+      accessNote: 'Private enterprise deployment — source & live UI omitted under NDA.',
       diagramType: 'docextract',
     },
     {
@@ -194,6 +195,7 @@ export const RESUME = {
         'Integrated ByteTrack multi-object tracking with a 5-frame temporal smoothing engine and a 3-state compliance matrix (green, amber, red) that eliminated false violation spikes caused by occlusion.',
         'Engineered a polygon ROI canvas for restricted zones with real-time point-in-polygon intrusion detection, watermarked snapshots with SQLite audit logs, deduplicated alerts (30s cooldown), and sub-150ms MJPEG/WebSocket streaming to a Next.js dashboard.',
       ],
+      accessNote: 'Edge-deployed industrial CCTV system — architecture & benchmarks shared here.',
       diagramType: 'gearguard',
     },
     {
@@ -224,6 +226,7 @@ export const RESUME = {
         'Designed a 25-table MSSQL schema layer and 15 canonical report queries with fast-path routing (P95 under 2s on 90% of queries), plus contextual follow-up suggestions, speech input, digest emails, and operational anomaly alerts.',
         'Engineered a 5-layer query security system (read-only SELECT enforcement, 40+ keyword blocklist, single-statement validation, parameterized prompts, intent-based routing) and a self-healing SQL repair engine covering 6 error classes.',
       ],
+      accessNote: 'Internal steel-plant analytics platform — live DB & UI omitted under NDA.',
       diagramType: 'uttamai',
     },
     {
@@ -254,7 +257,7 @@ export const RESUME = {
         'Architected a distributed ecosystem comprising a consumer-facing e-commerce storefront with Razorpay integration, plus internal OMS (logistics & issue ticketing) and WMS (warehouse inventory) portals, all deployed on AWS.',
         'Engineered a centralized MySQL backend with Socket.io for real-time order, ticket, and inventory sync across all three portals, plus barcode-driven dispatch, QC-gated return inwarding, RBAC for warehouse staff, and automated Razorpay refunds for reverse logistics (RTO/RVP).',
       ],
-      liveUrl: 'https://thesundram.vercel.app',
+      accessNote: 'Production AWS ecosystem (Storefront, OMS & WMS) — walkthrough available on request.',
       diagramType: 'miracelle',
     },
   ] as ProjectItem[],

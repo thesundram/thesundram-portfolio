@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, CheckCircle2, FileText, ShieldCheck, ShoppingBag, Sparkles, X } from 'lucide-react'
+import { ArrowUpRight, CheckCircle2, FileText, Lock, ShieldCheck, ShoppingBag, Sparkles, X } from 'lucide-react'
 import { ProjectItem, RESUME } from '../lib/resume-data'
 
 const FILTERS: Array<'All' | 'AI & Vision' | 'Full Stack'> = [
@@ -305,7 +305,7 @@ export default function Portfolio() {
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               transition={{ duration: 0.2 }}
               onClick={(e) => e.stopPropagation()}
-              className="max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-t-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950 sm:max-h-[88vh] sm:rounded-2xl"
+              className="max-h-[90dvh] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-t-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950 sm:max-h-[88vh] sm:rounded-2xl"
             >
               <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-zinc-200 bg-white/95 px-5 py-4 backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-950/95 sm:px-6 sm:py-5">
                 <div>
@@ -371,7 +371,14 @@ export default function Portfolio() {
                   ))}
                 </div>
 
-                <div className="mt-8 flex items-center justify-end gap-3 border-t border-zinc-200 pt-5 dark:border-zinc-800">
+                {selectedProject.accessNote && (
+                  <p className="mt-6 flex items-center gap-2 rounded-lg border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-xs text-zinc-600 dark:border-zinc-800 dark:bg-black dark:text-zinc-400">
+                    <Lock className="h-3.5 w-3.5 shrink-0" />
+                    <span>{selectedProject.accessNote}</span>
+                  </p>
+                )}
+
+                <div className="mt-6 flex flex-wrap items-center justify-end gap-2.5 border-t border-zinc-200 pt-5 dark:border-zinc-800">
                   <button
                     type="button"
                     onClick={() => setSelectedProject(null)}
@@ -380,14 +387,45 @@ export default function Portfolio() {
                     Close
                   </button>
                   <a
-                    href={RESUME.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-950 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-200"
+                    href="#contact"
+                    onClick={() => setSelectedProject(null)}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-950 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:bg-black dark:text-white dark:hover:bg-zinc-900"
                   >
-                    View GitHub
-                    <ArrowUpRight className="h-4 w-4" />
+                    Request walkthrough
                   </a>
+                  {selectedProject.liveUrl && (
+                    <a
+                      href={selectedProject.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-950 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-200"
+                    >
+                      Live Site
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  )}
+                  {selectedProject.githubUrl && (
+                    <a
+                      href={selectedProject.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-950 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-200"
+                    >
+                      View Code
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  )}
+                  {!selectedProject.liveUrl && !selectedProject.githubUrl && (
+                    <a
+                      href={RESUME.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-950 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-200"
+                    >
+                      View GitHub
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  )}
                 </div>
               </div>
             </motion.div>

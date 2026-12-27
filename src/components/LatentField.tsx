@@ -33,6 +33,7 @@ export default function LatentField() {
     let rafId = 0
     let lastTime = 0
     let pulseTimer = 0
+    let isInView = true
     let isDark = document.documentElement.classList.contains('dark')
 
     const mouse = { x: -9999, y: -9999, active: false }
@@ -177,13 +178,29 @@ export default function LatentField() {
         ctx.stroke()
       }
 
-      if (!reducedMotion) {
+      if (!reducedMotion && isInView && !document.hidden) {
+        rafId = window.requestAnimationFrame(drawFrame)
+      } else {
+        rafId = 0
+      }
+    }
+
+    const startLoop = () => {
+      if (!reducedMotion && isInView && !document.hidden && !rafId) {
+        lastTime = 0
         rafId = window.requestAnimationFrame(drawFrame)
       }
     }
 
+    const stopLoop = () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId)
+        rafId = 0
+      }
+    }
+
     const onPointerMove = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse') return
+      if (e.pointerType !== 'mouse' || !isInView) return
       const rect = canvas.getBoundingClientRect()
       const nx = e.clientX - rect.left
       const ny = e.clientY - rect.top
@@ -201,7 +218,7 @@ export default function LatentField() {
     }
 
     const onPointerDown = (e: PointerEvent) => {
-      if (reducedMotion) return
+      if (reducedMotion || !isInView) return
       const rect = canvas.getBoundingClientRect()
       const nx = e.clientX - rect.left
       const ny = e.clientY - rect.top
@@ -212,12 +229,25 @@ export default function LatentField() {
 
     const onVisibilityChange = () => {
       if (document.hidden) {
-        window.cancelAnimationFrame(rafId)
-      } else if (!reducedMotion) {
-        lastTime = 0
-        rafId = window.requestAnimationFrame(drawFrame)
+        stopLoop()
+      } else {
+        startLoop()
       }
     }
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        isInView = entries[0]?.isIntersecting ?? true
+        if (isInView) {
+          startLoop()
+        } else {
+          mouse.active = false
+          stopLoop()
+        }
+      },
+      { threshold: 0 }
+    )
+    io.observe(canvas)
 
     const themeObserver = new MutationObserver(() => {
       isDark = document.documentElement.classList.contains('dark')
@@ -234,14 +264,15 @@ export default function LatentField() {
     }
     rafId = window.requestAnimationFrame(drawFrame)
 
-    window.addEventListener('resize', resize)
+    window.addEventListener('resize', resize, { passive: true })
     window.addEventListener('pointermove', onPointerMove, { passive: true })
     window.addEventListener('pointerleave', onPointerLeave)
     window.addEventListener('pointerdown', onPointerDown, { passive: true })
     document.addEventListener('visibilitychange', onVisibilityChange)
 
     return () => {
-      window.cancelAnimationFrame(rafId)
+      stopLoop()
+      io.disconnect()
       window.removeEventListener('resize', resize)
       window.removeEventListener('pointermove', onPointerMove)
       window.removeEventListener('pointerleave', onPointerLeave)

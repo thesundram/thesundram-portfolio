@@ -20,7 +20,7 @@ const spaceGrotesk = Space_Grotesk({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://thesundram.vercel.app'),
+  metadataBase: new URL('https://sundrampandey.vercel.app'),
   title: 'Sundram Pandey | AI Software Developer & Founder',
   description:
     'AI Software Developer and Founder & CEO of Sundram Tech Solutions. Building production ERP, e-commerce/OMS/WMS, document intelligence, computer vision, and LLM/RAG systems.',
@@ -45,13 +45,13 @@ export const metadata: Metadata = {
     'Mumbai',
     'India',
   ],
-  authors: [{ name: 'Sundram Pandey', url: 'https://thesundram.vercel.app' }],
+  authors: [{ name: 'Sundram Pandey', url: 'https://sundrampandey.vercel.app' }],
   creator: 'Sundram Pandey',
   openGraph: {
     title: 'Sundram Pandey | AI Software Developer & Founder',
     description:
       'Production enterprise ERP, e-commerce/OMS/WMS, document intelligence, computer vision, and NL-to-SQL analytics.',
-    url: 'https://thesundram.vercel.app',
+    url: 'https://sundrampandey.vercel.app',
     siteName: 'Sundram Pandey',
     images: [{ url: '/images/hero.webp', width: 1200, height: 1200, alt: 'Sundram Pandey' }],
     type: 'website',

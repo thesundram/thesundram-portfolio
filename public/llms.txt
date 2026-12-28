@@ -3,9 +3,9 @@
 > AI Software Developer at Uttam Galva Innovative Solutions Pvt. Ltd. and Founder & CEO of Sundram Tech Solutions. Based in Mumbai, Maharashtra, India.
 
 ## Key Pages
-- [Portfolio](https://thesundram.vercel.app): Full overview of experience, featured AI/ERP projects, technical skills, GitHub activity, and contact.
-- [Resume (CV)](https://thesundram.vercel.app/cv): Printable A4 resume with experience, production systems, education, and certifications.
-- [Sitemap](https://thesundram.vercel.app/sitemap.xml): XML sitemap of indexed pages.
+- [Portfolio](https://sundrampandey.vercel.app): Full overview of experience, featured AI/ERP projects, technical skills, GitHub activity, and contact.
+- [Resume (CV)](https://sundrampandey.vercel.app/cv): Printable A4 resume with experience, production systems, education, and certifications.
+- [Sitemap](https://sundrampandey.vercel.app/sitemap.xml): XML sitemap of indexed pages.
 
 ## Profiles & Company
 - [Sundram Tech Solutions](https://sundramtech.com): Remote-first custom software and AI solutions company founded by Sundram Pandey.

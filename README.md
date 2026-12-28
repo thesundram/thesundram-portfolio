@@ -2,7 +2,7 @@
 
 Personal portfolio and printable resume of **Sundram Pandey**, **AI Software Developer** at Uttam Galva Innovative Solutions Pvt. Ltd. and **Founder & CEO** of [Sundram Tech Solutions](https://sundramtech.com).
 
-**Live:** [thesundram.vercel.app](https://thesundram.vercel.app) · **Resume:** [/cv](https://thesundram.vercel.app/cv)
+**Live:** [sundrampandey.vercel.app](https://sundrampandey.vercel.app) · **Resume:** [/cv](https://sundrampandey.vercel.app/cv)
 
 ---
 
@@ -118,7 +118,7 @@ pnpm start
 
 ## Connect
 
-- **Portfolio:** [thesundram.vercel.app](https://thesundram.vercel.app)
+- **Portfolio:** [sundrampandey.vercel.app](https://sundrampandey.vercel.app)
 - **Company:** [sundramtech.com](https://sundramtech.com)
 - **GitHub:** [github.com/thesundram](https://github.com/thesundram)
 - **LinkedIn:** [linkedin.com/in/thesundram](https://linkedin.com/in/thesundram)

@@ -64,7 +64,7 @@ export const RESUME = {
   companyName: 'Sundram Tech Solutions',
   companyEmail: 'sundram@sundramtech.com',
   companyEmailHref: 'mailto:sundram@sundramtech.com',
-  portfolioUrl: 'https://thesundram.vercel.app',
+  portfolioUrl: 'https://sundrampandey.vercel.app',
   availability: 'Open to roles & AI consulting',
   summary:
     'AI Software Developer with 2+ years of experience shipping production systems end to end, and Founder & CEO of Sundram Tech Solutions. Works across React, Next.js, React Native, Flutter, Node.js, and FastAPI with MongoDB, PostgreSQL, MySQL, and MS SQL Server to build enterprise ERP, OMS/WMS, document intelligence, computer vision, and LLM/RAG products. Combines hands-on technical architecture with engineering leadership to turn complex business needs into fast, secure, zero-fluff software.',

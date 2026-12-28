@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     title: 'Resume | Sundram Pandey',
     description:
       'AI Software Developer and Founder & CEO of Sundram Tech Solutions.',
-    url: 'https://thesundram.vercel.app/cv',
+    url: 'https://sundrampandey.vercel.app/cv',
   },
 }
 

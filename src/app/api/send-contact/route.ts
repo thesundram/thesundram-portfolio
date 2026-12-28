@@ -103,7 +103,7 @@ function buildAdminEmailHtml(params: {
           <!-- Footer -->
           <tr>
             <td style="padding:18px 32px;background-color:#fafafa;border-top:1px solid #e4e4e7;font-size:12px;color:#71717a;">
-              Sent via <a href="${RESUME.portfolioUrl}" style="color:#09090b;text-decoration:none;font-weight:500;">thesundram.vercel.app</a>
+              Sent via <a href="${RESUME.portfolioUrl}" style="color:#09090b;text-decoration:none;font-weight:500;">sundrampandey.vercel.app</a>
             </td>
           </tr>
         </table>

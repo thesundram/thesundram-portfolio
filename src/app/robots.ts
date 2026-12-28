@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: '/api/',
     },
-    sitemap: 'https://thesundram.vercel.app/sitemap.xml',
+    sitemap: 'https://sundrampandey.vercel.app/sitemap.xml',
   }
 }
